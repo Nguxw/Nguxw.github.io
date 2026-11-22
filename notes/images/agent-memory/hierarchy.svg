@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t d">
+  <title id="t">记忆的层次与 dreaming</title>
+  <desc id="d">记忆自下而上分为会话记录、记忆笔记、记忆表示和注入上下文四层，越往上越小。会话中，Agent 留下会话记录并写入笔记，注入上下文在每次会话开始时载入，下面几层在需要时读取或搜索。会话之外的 dreaming 对照会话记录纠正笔记，构建 wiki 并补全链接，把少量内容提升到注入层，再把注入层中的细节下沉、在原处留下链接。</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff0d"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9b9994"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff5a1f"/></marker>
+    <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffb547"/></marker>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #edece8; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    .s { font-size: 13px; fill: #9b9994; }
+    .xs { font-size: 12px; fill: #6b6a66; }
+    .b { font-size: 16px; font-weight: 600; }
+    .box { fill: #151517; stroke: #ffffff2e; }
+    .line { stroke: #9b9994; stroke-width: 1.4; fill: none; }
+    .hi { fill: none; stroke: #ff5a1f; stroke-width: 1.6; opacity: 0; }
+    @keyframes dash9 { to { stroke-dashoffset: -18; } }
+    .flow9 { animation: dash9 1.2s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } .flow9 { animation: none; } }
+  </style>
+  <rect width="960" height="560" fill="#0e0e10"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+  <text x="32" y="40" class="mono" font-size="12" fill="#ff5a1f" letter-spacing="1.5">FIG.1</text>
+  <text x="84" y="40" class="s">记忆的层次，以及 dreaming 在层次之间做的工作</text>
+
+  <text x="32" y="76" class="xs mono" letter-spacing="1">会话中</text>
+  <text x="746" y="76" class="xs mono" letter-spacing="1" style="fill:#ff5a1f">DREAMING · 会话之外</text>
+
+  <!-- layers: narrower toward the top -->
+  <rect class="box" x="360" y="84" width="240" height="64" rx="6" style="stroke:#ff5a1f88"/>
+  <text x="376" y="112" class="b">注入上下文</text>
+  <text x="376" y="134" class="s">每次会话开始时载入</text>
+  <text x="584" y="112" class="xs mono" text-anchor="end">每次</text>
+
+  <rect class="box" x="330" y="172" width="300" height="64" rx="6"/>
+  <text x="346" y="200" class="b">记忆表示</text>
+  <text x="346" y="222" class="s">wiki · 索引 · 页面间的链接</text>
+  <text x="614" y="200" class="xs mono" text-anchor="end">按需</text>
+
+  <rect class="box" x="300" y="260" width="360" height="64" rx="6"/>
+  <text x="316" y="288" class="b">记忆笔记</text>
+  <text x="316" y="310" class="s">规则 · 已核实的事实 · 踩过的陷阱</text>
+  <text x="644" y="288" class="xs mono" text-anchor="end">按需</text>
+
+  <rect class="box" x="270" y="348" width="420" height="64" rx="6"/>
+  <text x="286" y="376" class="b">会话记录</text>
+  <text x="286" y="398" class="s">对话 · 工具调用与返回 · 原始证据</text>
+  <text x="674" y="376" class="xs mono" text-anchor="end">搜索</text>
+
+  <!-- session side -->
+  <rect class="box" x="32" y="232" width="190" height="72" rx="6"/>
+  <text x="48" y="262" class="b">Agent 会话</text>
+  <text x="48" y="286" class="s">当下判断什么重要</text>
+  <path class="line" d="M360 116 H 127 V 230" marker-end="url(#a)"/>
+  <text x="140" y="106" class="s">每次会话载入</text>
+  <path id="write" class="flow9" d="M222 280 H 298" stroke="#ff5a1f" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#ao)"/>
+  <text x="230" y="270" class="xs" style="fill:#ff5a1f">写入笔记</text>
+  <path class="line" d="M127 304 V 380 H 268" marker-end="url(#a)"/>
+  <text x="140" y="372" class="s">留下记录</text>
+  <text x="140" y="334" class="xs">其余几层按需读取</text>
+
+  <!-- dreaming side -->
+  <path id="dream" d="M690 380 H 730 V 116 H 604" stroke="#ff5a1f" stroke-width="1.4" fill="none" marker-end="url(#ao)"/>
+  <path id="down" d="M600 140 C 664 150, 676 172, 634 198" stroke="#ffb547" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#ay)"/>
+  <text x="760" y="352" font-size="13">① 对照记录纠正笔记</text>
+  <text x="760" y="372" class="xs">会话记录提供事实依据</text>
+  <text x="760" y="268" font-size="13">② 构建 wiki、补全链接</text>
+  <text x="760" y="288" class="xs">合并重复，跨会话找模式</text>
+  <text x="760" y="180" font-size="13">③ 提升到注入层</text>
+  <text x="760" y="200" class="xs">由 harness 每次预先载入</text>
+  <text x="760" y="116" font-size="13" style="fill:#ffb547">④ 细节下沉，留下链接</text>
+  <text x="760" y="136" class="xs">让顶层保持精简</text>
+
+  <path d="M32 444 H 928" stroke="#ffffff1a"/>
+  <text x="32" y="474" class="s">注入层每次都占用上下文，一条错误的笔记会进入此后的每一次会话，载入了也不保证被遵循，所以越往上越要精简。</text>
+  <text x="32" y="498" class="s">Claude Code 的 auto memory 只载入 MEMORY.md 的前 200 行或前 25KB，这部分充当索引，详细内容放在主题文件中。</text>
+  <text x="32" y="532" class="xs">依据原文整理。</text>
+
+  <g class="motion">
+    <rect class="hi" x="32" y="232" width="190" height="72" rx="6"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.08;0.11;1"/></rect>
+    <circle r="3.4" fill="#ff5a1f" opacity="0" filter="url(#glow)"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.06;0.14;1"><mpath href="#write"/></animateMotion><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.06;0.065;0.14;0.15;1"/></circle>
+    <rect class="hi" x="300" y="260" width="360" height="64" rx="6"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.14;0.16;0.22;0.25;1"/></rect>
+    <rect class="hi" x="270" y="348" width="420" height="64" rx="6"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.27;0.29;0.35;0.38;1"/></rect>
+    <circle r="3.6" fill="#ff5a1f" opacity="0" filter="url(#glow)"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3;0.75;1"><mpath href="#dream"/></animateMotion><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3;0.305;0.75;0.76;1"/></circle>
+    <rect class="hi" x="300" y="260" width="360" height="64" rx="6"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.42;0.44;0.5;0.53;1"/></rect>
+    <rect class="hi" x="330" y="172" width="300" height="64" rx="6"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.51;0.53;0.59;0.62;1"/></rect>
+    <rect class="hi" x="360" y="84" width="240" height="64" rx="6"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.74;0.76;0.84;0.87;1"/></rect>
+    <circle r="3.4" fill="#ffb547" opacity="0" filter="url(#glow)"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.84;0.92;1"><mpath href="#down"/></animateMotion><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.84;0.845;0.92;0.93;1"/></circle>
+    <rect class="hi" x="330" y="172" width="300" height="64" rx="6" style="stroke:#ffb547"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.91;0.93;0.97;0.99;1"/></rect>
+  </g>
+</svg>

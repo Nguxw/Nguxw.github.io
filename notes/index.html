@@ -47,7 +47,7 @@
     <section class="wrap notes-hero" aria-labelledby="notes-title">
       <p class="hero-status">
         <span class="pulse" aria-hidden="true"></span>
-        <span>4 <span data-en="notes · updated as I go">篇 · 持续更新</span></span>
+        <span>5 <span data-en="notes · updated as I go">篇 · 持续更新</span></span>
       </p>
       <h1 id="notes-title" lang="en">Field <em>notes</em><span class="dot">.</span></h1>
       <p class="notes-hero-lead" data-en="What I’ve been seeing and thinking about in tech: designs and papers I’ve read, lessons from projects I’ve built, and open questions worth writing down.">记录我在技术上的观察与思考：读过的设计和论文，做项目时的经验，以及一些还没想清楚、但值得写下来的问题。</p>
@@ -59,6 +59,7 @@
         <button class="chip" type="button" data-tag="Agent" aria-pressed="false">Agent</button>
         <button class="chip" type="button" data-tag="Architecture" aria-pressed="false">Architecture</button>
         <button class="chip" type="button" data-tag="Code Review" aria-pressed="false">Code Review</button>
+        <button class="chip" type="button" data-tag="Context Engineering" aria-pressed="false">Context Engineering</button>
         <button class="chip" type="button" data-tag="Engineering" aria-pressed="false">Engineering</button>
         <button class="chip" type="button" data-tag="Harness" aria-pressed="false">Harness</button>
         <button class="chip" type="button" data-tag="Memory" aria-pressed="false">Memory</button>
@@ -66,6 +67,17 @@
         <button class="chip" type="button" data-tag="Verification" aria-pressed="false">Verification</button>
       </div>
       <ol class="note-list" id="notes-all" role="list">
+        <li class="note-row" data-tags="Agent|Memory|Context Engineering">
+          <a class="note-link" href="agent-memory.html">
+            <time class="date" datetime="2026-11-22">2026.11.22</time>
+            <div class="note-main">
+              <h2 class="note-title" data-en="Memory as a prediction: Anthropic on the components of agent memory">记忆是对未来的预测：Anthropic 谈 Agent 记忆的组成</h2>
+              <p class="note-summary" data-en="In The components of agent memory, Anthropic uses CL-Bench, Pokémon and several document question sets to look at what an agent should write down during a session, and how dreaming can reorganise memory between sessions. This note walks through the memory hierarchy and the results, checks them against the Dreams API and the official cookbook, and looks at what the findings depend on.">Anthropic 在《The components of agent memory》中用 CL-Bench、Pokémon 和几组文档问答实验，讨论 Agent 在会话中应当记下什么，以及怎样在会话之外用 dreaming 整理记忆。本文梳理文中的记忆层次与实验结果，对照 Dreams 接口和官方示例的实现，并讨论借鉴时需要注意的条件。</p>
+            </div>
+            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Memory</li><li>Context Engineering</li></ul></div>
+            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
+          </a>
+        </li>
         <li class="note-row" data-tags="Agent|Engineering|Verification">
           <a class="note-link" href="agent-trust.html">
             <time class="date" datetime="2026-11-17">2026.11.17</time>

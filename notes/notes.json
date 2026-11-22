@@ -1,5 +1,14 @@
 [
   {
+    "slug": "agent-memory",
+    "date": "2026-11-22",
+    "title": "记忆是对未来的预测：Anthropic 谈 Agent 记忆的组成",
+    "title_en": "Memory as a prediction: Anthropic on the components of agent memory",
+    "summary": "Anthropic 在《The components of agent memory》中用 CL-Bench、Pokémon 和几组文档问答实验，讨论 Agent 在会话中应当记下什么，以及怎样在会话之外用 dreaming 整理记忆。本文梳理文中的记忆层次与实验结果，对照 Dreams 接口和官方示例的实现，并讨论借鉴时需要注意的条件。",
+    "summary_en": "In The components of agent memory, Anthropic uses CL-Bench, Pokémon and several document question sets to look at what an agent should write down during a session, and how dreaming can reorganise memory between sessions. This note walks through the memory hierarchy and the results, checks them against the Dreams API and the official cookbook, and looks at what the findings depend on.",
+    "tags": ["Agent", "Memory", "Context Engineering"]
+  },
+  {
     "slug": "agent-trust",
     "date": "2026-11-17",
     "title": "把纠错写进代码：Lauren Tan 谈怎样信任 Agent 的产出",

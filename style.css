@@ -1167,7 +1167,7 @@ main:focus { outline: none; }
   text-decoration: none;
   transition: color .2s;
 }
-.note-toc a::before { content: "0" counter(toc); color: var(--dim); font: 500 .7rem/1.9 var(--mono); }
+.note-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--dim); font: 500 .7rem/1.9 var(--mono); }
 .note-toc a:hover { color: var(--text); }
 .note-toc a:hover::before { color: var(--accent); }
 
