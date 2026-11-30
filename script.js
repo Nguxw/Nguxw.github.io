@@ -7,8 +7,6 @@ const accessKey = document.querySelector("#access-key");
 const accessError = document.querySelector("#access-error");
 const main = document.querySelector("#main");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-// Set to true to require the access key again before the site is shown.
-const accessGateEnabled = false;
 const profileMetadata = {
   zh: {
     title: "Xianwei Guo | AI 应用开发与 Agent 工程",
@@ -221,6 +219,24 @@ function unlock({ moveFocus = true } = {}) {
   startPage();
 }
 
+// A notes page that sent the visitor here passes itself as ?next=. Only pages under notes/ are followed.
+function returnTarget() {
+  const next = new URLSearchParams(location.search).get("next");
+  if (!next) return null;
+  try {
+    const target = new URL(next, location.href);
+    return target.href.startsWith(new URL("notes/", location.href).href) ? target.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function finishUnlock() {
+  const target = returnTarget();
+  if (target) location.replace(target);
+  else unlock();
+}
+
 accessForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -235,16 +251,17 @@ accessForm.addEventListener("submit", (event) => {
     return;
   }
 
+  siteAccess.grant();
   if (reduceMotion.matches) {
-    unlock();
+    finishUnlock();
     return;
   }
   accessDialog.classList.add("is-leaving");
-  setTimeout(unlock, 420);
+  setTimeout(finishUnlock, 420);
 });
 
-if (accessGateEnabled) {
-  accessDialog.showModal();
-} else {
+if (siteAccess.granted()) {
   unlock({ moveFocus: false });
+} else {
+  accessDialog.showModal();
 }

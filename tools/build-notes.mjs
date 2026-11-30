@@ -131,6 +131,8 @@ ${MARKER}
   <meta name="theme-color" content="#0b0b0c">
   <meta name="color-scheme" content="dark">
   <title data-en="${escapeHtml(titleEn)}">${escapeHtml(title)}</title>
+  <script src="../access.js"></script>
+  <script>siteAccess.guard("../index.html");</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
