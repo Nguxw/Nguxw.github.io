@@ -1,5 +1,14 @@
 [
   {
+    "slug": "event-driven-agents",
+    "date": "2026-12-02",
+    "title": "让事件来交接工作：事件驱动的多 Agent 架构",
+    "title_en": "Let events hand off the work: event-driven multi-agent architecture",
+    "summary": "多 Agent 协作常被描述为 Agent 之间互相传话。本文对照 Anthropic 的 always-on agent 指南、DeepSeek Super-agent 原型以及 Multica 与 Orca 的文档，讨论以事件为中心、以业务模型和状态机为底座的组织方式：事件驱动解决了什么，收件箱、状态机与执行记录各自承担什么，又带来了哪些新问题。",
+    "summary_en": "Multi-agent collaboration is often described as agents passing messages to each other. Drawing on Anthropic's guide to always-on agents, the DeepSeek Super-agent prototype, and the Multica and Orca docs, this note looks at an alternative built around events, with a business model and a state machine underneath: what event-driven design solves, what the inbox, the state machine and execution records are each responsible for, and what new problems it brings.",
+    "tags": ["Agent", "Architecture", "Event-Driven"]
+  },
+  {
     "slug": "agent-memory",
     "date": "2026-11-22",
     "title": "记忆是对未来的预测：Anthropic 谈 Agent 记忆的组成",

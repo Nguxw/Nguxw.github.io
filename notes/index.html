@@ -49,7 +49,7 @@
     <section class="wrap notes-hero" aria-labelledby="notes-title">
       <p class="hero-status">
         <span class="pulse" aria-hidden="true"></span>
-        <span>5 <span data-en="notes · updated as I go">篇 · 持续更新</span></span>
+        <span>6 <span data-en="notes · updated as I go">篇 · 持续更新</span></span>
       </p>
       <h1 id="notes-title" lang="en">Field <em>notes</em><span class="dot">.</span></h1>
       <p class="notes-hero-lead" data-en="What I’ve been seeing and thinking about in tech: designs and papers I’ve read, lessons from projects I’ve built, and open questions worth writing down.">记录我在技术上的观察与思考：读过的设计和论文，做项目时的经验，以及一些还没想清楚、但值得写下来的问题。</p>
@@ -63,12 +63,24 @@
         <button class="chip" type="button" data-tag="Code Review" aria-pressed="false">Code Review</button>
         <button class="chip" type="button" data-tag="Context Engineering" aria-pressed="false">Context Engineering</button>
         <button class="chip" type="button" data-tag="Engineering" aria-pressed="false">Engineering</button>
+        <button class="chip" type="button" data-tag="Event-Driven" aria-pressed="false">Event-Driven</button>
         <button class="chip" type="button" data-tag="Harness" aria-pressed="false">Harness</button>
         <button class="chip" type="button" data-tag="Memory" aria-pressed="false">Memory</button>
         <button class="chip" type="button" data-tag="Product" aria-pressed="false">Product</button>
         <button class="chip" type="button" data-tag="Verification" aria-pressed="false">Verification</button>
       </div>
       <ol class="note-list" id="notes-all" role="list">
+        <li class="note-row" data-tags="Agent|Architecture|Event-Driven">
+          <a class="note-link" href="event-driven-agents.html">
+            <time class="date" datetime="2026-12-02">2026.12.02</time>
+            <div class="note-main">
+              <h2 class="note-title" data-en="Let events hand off the work: event-driven multi-agent architecture">让事件来交接工作：事件驱动的多 Agent 架构</h2>
+              <p class="note-summary" data-en="Multi-agent collaboration is often described as agents passing messages to each other. Drawing on Anthropic&#39;s guide to always-on agents, the DeepSeek Super-agent prototype, and the Multica and Orca docs, this note looks at an alternative built around events, with a business model and a state machine underneath: what event-driven design solves, what the inbox, the state machine and execution records are each responsible for, and what new problems it brings.">多 Agent 协作常被描述为 Agent 之间互相传话。本文对照 Anthropic 的 always-on agent 指南、DeepSeek Super-agent 原型以及 Multica 与 Orca 的文档，讨论以事件为中心、以业务模型和状态机为底座的组织方式：事件驱动解决了什么，收件箱、状态机与执行记录各自承担什么，又带来了哪些新问题。</p>
+            </div>
+            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Architecture</li><li>Event-Driven</li></ul></div>
+            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
+          </a>
+        </li>
         <li class="note-row" data-tags="Agent|Memory|Context Engineering">
           <a class="note-link" href="agent-memory.html">
             <time class="date" datetime="2026-11-22">2026.11.22</time>
