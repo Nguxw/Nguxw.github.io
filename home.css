@@ -444,6 +444,9 @@ body[data-page="home"] .site-header { background: #0b0a09b8; }
 .b-org .org-mark { inline-size: 1.4rem; block-size: 1.4rem; }
 .b-org b { font-weight: 600; white-space: nowrap; }
 .brief-track .b-meta { font-size: .8rem; }
+.brief-projects { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.brief-projects a { display: inline-flex; padding: .15rem .7rem; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text); font: 500 .8rem/1.6 var(--mono); text-decoration: none; transition: color .2s, border-color .2s; }
+.brief-projects a:hover, .brief-projects a:focus-visible { color: var(--accent); border-color: var(--accent); }
 .scroll-cue { display: inline-flex; align-items: center; gap: .6rem; margin-block-start: 1.8rem; color: var(--muted); font: 500 .78rem/1 var(--mono); text-decoration: none; transition: color .2s; }
 .scroll-cue:hover { color: var(--accent); }
 
