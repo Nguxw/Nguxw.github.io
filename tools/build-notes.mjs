@@ -158,9 +158,9 @@ ${MARKER}
       <div class="nav-links">
         <a href="../index.html#experience" data-en="Experience">经历</a>
         <a href="../index.html#projects" data-en="Projects">项目</a>
-        <a href="../index.html#stack" data-en="Skills">技能</a>
         <a href="../index.html#education" data-en="Education">教育</a>
         <a href="index.html" aria-current="page" data-en="Notes">随笔</a>
+        <a href="../index.html#stack" data-en="Skills">技能</a>
         <a href="../index.html#contact" data-en="Contact">联系</a>
       </div>
       <button class="lang-toggle" id="langToggle" type="button" lang="en" hidden>English</button>

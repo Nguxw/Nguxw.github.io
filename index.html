@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="请输入访问密钥以查看内容。">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#0b0a09">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="访问验证">
@@ -17,14 +17,14 @@
   <link rel="preload" href="assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="i18n.js" defer></script>
   <script src="access.js" defer></script>
+  <script src="assets/china-map.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="top" data-page="home">
-  <canvas class="field" id="field" aria-hidden="true"></canvas>
-
   <dialog class="access-dialog" id="access-dialog" aria-labelledby="access-title" aria-describedby="access-description">
     <div class="access-bar" aria-hidden="true">
       <span>nguxw.github.io</span>
@@ -59,11 +59,45 @@
   </dialog>
   <noscript><p class="wrap access-fallback">请启用 JavaScript 以验证访问密钥。<br><span lang="en">Enable JavaScript to enter the access key.</span></p></noscript>
   <a class="skip-link" href="#main" data-en="Skip to content" data-requires-key hidden>跳到正文</a>
+
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-out" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
     <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
     <symbol id="icon-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.8v12.4a.6.6 0 0 0 .9.5l10-6.2a.6.6 0 0 0 0-1L8.9 5.3a.6.6 0 0 0-.9.5z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24"><path d="M17.5 6 9 12l8.5 6zM6.5 6v12"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M6.5 6 15 12l-8.5 6zM17.5 6v12"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.6h3"/></symbol>
+    <symbol id="icon-window" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M2.5 9h19M5.5 6.8h.01M8 6.8h.01"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m7 10 3 2.5L7 15M12.5 15h4.5"/></symbol>
+    <symbol id="icon-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.5M21.5 9.5v5"/></symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="icon-cursor" viewBox="0 0 24 24"><path d="M5 3.5 18.5 11l-6 1.6-2.8 5.9z"/></symbol>
+    <symbol id="icon-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+    <symbol id="pic-car" viewBox="0 0 64 30"><path d="M3 22v-5.5l7-2.5 7.5-7h21l9 7 10 2.5V22"/><path d="M17.5 7.5 15 14h34"/><path d="M31 7.5V14"/><circle cx="16" cy="22.5" r="4.5"/><circle cx="48" cy="22.5" r="4.5"/><path d="M20.5 22.5h23"/></symbol>
+    <symbol id="pic-oil" viewBox="0 0 24 24"><path d="M9.5 3h5v2.5l3.5 3V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V8.5l3.5-3z"/><path d="M9 13.5h6M9 16.5h4"/></symbol>
+    <symbol id="pic-filter" viewBox="0 0 24 24"><rect x="5.5" y="4" width="13" height="16" rx="2.5"/><path d="M8.5 4v16M12 4v16M15.5 4v16"/></symbol>
+    <symbol id="pic-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17l3 3 5.5-5.5a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+    <symbol id="pic-spray" viewBox="0 0 24 24"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M9.5 9V6h5v3M14.5 4.5h3M17.5 3v3"/></symbol>
+    <symbol id="pic-shoe" viewBox="0 0 24 24"><path d="M2.5 16c0-3.5 1-6.5 2-7.5l4 3c2.2 1.4 5 1.4 7.2 2.3l3.8 1.5c1 .4 2 1.4 2 2.7v.5h-19z"/><path d="M2.5 18.5h19M9 13l1.5-1.5M11.5 14l1.5-1.5"/></symbol>
+    <symbol id="pic-jacket" viewBox="0 0 24 24"><path d="M8.5 3 4 6v14h5v-6h6v6h5V6l-4.5-3L12 6z"/><path d="M12 6v8M4 11h5M15 11h5"/></symbol>
+    <symbol id="sb-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="sb-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+    <symbol id="sb-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7 10 4.5h4L15.5 7"/></symbol>
+    <symbol id="sb-photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+    <symbol id="sb-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="sb-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+    <symbol id="sb-sliders" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="8" r="2"/></symbol>
+    <symbol id="sb-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"/></symbol>
+    <symbol id="sb-call" viewBox="0 0 24 24"><path d="M6 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="sb-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
   </svg>
 
   <header class="site-header" data-requires-key hidden>
@@ -75,9 +109,9 @@
       <div class="nav-links">
         <a href="#experience" data-en="Experience">经历</a>
         <a href="#projects" data-en="Projects">项目</a>
-        <a href="#stack" data-en="Skills">技能</a>
         <a href="#education" data-en="Education">教育</a>
         <a href="#notes" data-en="Notes">随笔</a>
+        <a href="#stack" data-en="Skills">技能</a>
         <a href="#contact" data-en="Contact">联系</a>
       </div>
       <button class="lang-toggle" id="langToggle" type="button" lang="en" hidden>English</button>
@@ -86,322 +120,747 @@
   </header>
 
   <main id="main" tabindex="-1" data-requires-key hidden>
-    <section class="hero" id="about" aria-labelledby="hero-title">
-      <div class="wrap">
-        <p class="hero-status">
-          <span class="pulse" aria-hidden="true"></span>
-          <span data-en="Currently at Taotian Group · Hangzhou">目前就职于淘天集团 · 杭州</span>
-        </p>
+    <!-- One story from Nanjing to Shanghai. The stage stays on screen while the beats scroll over it;
+         the beat crossing the reading line sets the stage's camera, devices and counters (script.js). -->
+    <section class="story" id="story" aria-label="经历故事线" data-en-label="Story">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="map-layer">
+          <svg class="map" id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="skyline" id="skyline" data-at="6 11 18">
+          <p class="skyline-tag" data-at="6"><b data-en="Tencent IEG">腾讯 IEG</b><span data-en="Shenzhen">深圳</span><em data-en="Tencent Penguin Island">腾讯企鹅岛</em></p>
+          <p class="skyline-tag" data-at="11"><b data-en="Taotian Group">淘天集团</b><span data-en="Hangzhou">杭州</span><em data-en="Alibaba global HQ, Xixi Park">阿里巴巴全球总部（西溪园区）</em></p>
+        </div>
 
-        <div class="hero-top">
-          <h1 id="hero-title" lang="en">
-            <span class="line"><span>Xianwei</span></span>
-            <span class="line line-offset"><span><em>Guo</em><span class="dot">.</span></span></span>
-          </h1>
-          <dl class="hero-facts">
-            <div><dt data-en="Focus">方向</dt><dd data-en="AI apps / Agent engineering">AI 应用 / Agent 工程</dd></div>
-            <div><dt data-en="Study">在读</dt><dd data-en="Southeast University · M.S. SE">东南大学 · 软件工程硕士</dd></div>
-            <div><dt data-en="Prev.">经历</dt><dd data-en="Taotian · Tencent IEG">淘天集团 · 腾讯 IEG</dd></div>
+        <div class="device dev-ws" data-at="7-10">
+          <div class="window ws">
+            <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="window-title" data-en="Agent workspace">Agent 工作台</span><span class="window-tag">session · 7f3a</span></div>
+            <div class="window-body">
+              <div class="scene ws-goal" data-scene="goal" data-loop="10000">
+                <div class="ws-chat">
+                  <p class="msg msg-user" data-en="Compare three open-source vector databases in one table.">对比三款开源向量数据库，整理成一张表。</p>
+                  <div class="goal-card">
+                    <p class="goal-head"><svg class="icon"><use href="#icon-loop"/></svg><b>Goal</b><span class="goal-state"><span class="goal-status" data-en="running">执行中</span><span class="goal-done" data-en="done">已完成</span></span></p>
+                    <p class="goal-label" data-en="Acceptance criteria">验收条件</p>
+                    <ul role="list">
+                      <li data-en="Covers 3 products">覆盖 3 款产品</li>
+                      <li data-en="A source for every metric">每项指标附来源</li>
+                      <li data-en="Output as a table">输出为表格</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="ws-pane">
+                  <ol class="turns" role="list">
+                    <li class="turn"><span class="turn-no" data-en="Turn 1">第 1 轮</span><span class="turn-bar"><i></i></span><span class="turn-note" data-en="execute">执行</span></li>
+                    <li class="eval eval-fail"><svg class="icon"><use href="#icon-x"/></svg><b>Evaluator</b><span data-en="not yet: 1 metric has no source">未通过：1 项指标缺少来源</span></li>
+                    <li class="turn turn-2"><span class="turn-no" data-en="Turn 2">第 2 轮</span><span class="turn-bar"><i></i></span><span class="turn-note" data-en="continue the rest">续跑未完成项</span></li>
+                    <li class="eval eval-pass"><svg class="icon"><use href="#icon-check"/></svg><b>Evaluator</b><span data-en="passed · task finished">通过 · 任务结束</span></li>
+                  </ol>
+                  <div class="goal-output">
+                    <p class="goal-output-head"><span data-en="Output">产出</span><span>comparison.md</span></p>
+                    <span class="go-row go-head"><i></i><i></i><i></i><i></i></span>
+                    <span class="go-row"><i></i><i></i><i></i><b>[1]</b></span>
+                    <span class="go-row"><i></i><i></i><i></i><b>[2]</b></span>
+                    <span class="go-row"><i></i><i></i><i></i><b>[3]</b></span>
+                  </div>
+                  <p class="ws-infra"><span><svg class="icon"><use href="#icon-lock"/></svg>lock · worker-2</span><span>state v7 → v8 · CAS ✓</span></p>
+                </div>
+              </div>
+
+              <div class="scene ws-browser" data-scene="browser" data-loop="10500">
+                <div class="ws-chat">
+                  <p class="msg msg-agent" data-en="Opening the page…">正在打开目标页面…</p>
+                  <p class="msg msg-agent msg-warn" data-en="This page needs a login. Please take over the browser.">遇到登录页，请接管浏览器完成登录。</p>
+                  <p class="msg msg-user msg-late" data-en="Signed in.">已登录。</p>
+                  <p class="msg msg-agent msg-later" data-en="Got it. Continuing in the same session.">收到，在原会话中继续。</p>
+                </div>
+                <div class="ws-pane">
+                  <div class="mini-browser">
+                    <p class="mb-url"><svg class="icon"><use href="#icon-lock"/></svg><span>example.com/orders</span></p>
+                    <div class="mb-page">
+                      <span class="mb-line w70"></span><span class="mb-line w40"></span>
+                      <span class="mb-card"></span><span class="mb-card"></span>
+                      <span class="mb-btn" data-en="Next page">下一页</span>
+                    </div>
+                    <div class="mb-login">
+                      <b data-en="Sign in">登录</b>
+                      <span class="mb-field"><i class="mb-dots"></i></span>
+                      <span class="mb-field"><i class="mb-dots mb-dots-2"></i></span>
+                      <span class="mb-submit" data-en="Sign in">登录</span>
+                    </div>
+                    <p class="mb-banner" data-en="You’re in control · the Agent is paused">你正在控制浏览器 · Agent 已暂停</p>
+                    <svg class="mb-cursor mb-cursor-agent"><use href="#icon-cursor"/></svg>
+                    <svg class="mb-cursor mb-cursor-user"><use href="#icon-cursor"/></svg>
+                  </div>
+                  <p class="ws-infra"><span><svg class="icon"><use href="#icon-lock"/></svg><span data-en="cookie encrypted · per user">Cookie 加密 · 按用户复用</span></span><span data-en="sandbox · per session">沙箱 · 按会话绑定</span></p>
+                </div>
+              </div>
+
+              <div class="scene ws-slides" data-scene="slides" data-loop="10000">
+                <div class="ws-chat">
+                  <p class="msg msg-user" data-en="Make a 6-slide quarterly review.">做一份 6 页的季度复盘。</p>
+                  <p class="msg msg-agent" data-en="Generated with the “Clean business” layout. You can edit it online.">已按「简洁商务」版式生成，可在线编辑。</p>
+                  <p class="file-chip"><b>PPTX</b><span data-en="quarterly-review.pptx">季度复盘.pptx</span></p>
+                </div>
+                <div class="ws-pane">
+                  <div class="deck">
+                    <ol class="deck-thumbs" role="list"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+                    <div class="deck-canvas">
+                      <p class="deck-title"><span class="deck-title-old" data-en="Quarterly review">季度复盘</span><span class="deck-title-new" data-en="Q3 · quarterly review">Q3 季度复盘</span></p>
+                      <span class="deck-line w60"></span><span class="deck-line w45"></span><span class="deck-line w52"></span>
+                      <span class="deck-chart"><i></i><i></i><i></i><i></i></span>
+                    </div>
+                    <p class="deck-bar"><span data-en="Template · Clean business">版式 · 简洁商务</span><span class="deck-export" data-en="Export PPT">导出 PPT</span></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scene ws-site" data-scene="site" data-loop="10000">
+                <div class="ws-chat">
+                  <p class="msg msg-user" data-en="Build a product landing page in this page’s style.">参考这个页面的风格，做一个产品落地页。</p>
+                  <p class="msg msg-agent" data-en="Layout and palette extracted. Generating in the prebuilt project.">已提取布局与配色，正在预置工程中生成。</p>
+                  <p class="msg msg-agent msg-late" data-en="Published.">已发布到公网。</p>
+                </div>
+                <div class="ws-pane">
+                  <div class="site-flow">
+                    <div class="site-ref"><span class="site-label" data-en="Reference">参考页</span><span class="sp sp-nav"></span><span class="sp sp-hero"></span><span class="sp sp-row"><i></i><i></i><i></i></span></div>
+                    <span class="site-arrow"><span data-en="Clone style">风格复刻</span></span>
+                    <div class="site-gen"><span class="site-label" data-en="Generated">生成页</span><span class="sp sp-nav"></span><span class="sp sp-hero"></span><span class="sp sp-row"><i></i><i></i><i></i></span></div>
+                  </div>
+                  <p class="site-url"><span class="site-publish" data-en="Publish">发布</span><span class="site-link">https://demo.example.com</span><svg class="icon"><use href="#icon-check"/></svg></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device dev-phone" id="phone-device" data-at="12-17" data-alt="15-17">
+          <div class="phone" aria-hidden="true">
+            <div class="ph-screen">
+              <div class="ph-status"><time>9:41</time><span class="ph-island"></span><span class="ph-sys"><i></i><i></i><i></i></span></div>
+
+              <div class="ph-springboard">
+                <div class="sb-grid">
+                  <span class="sb-app sb-dark"><i><svg><use href="#sb-clock"/></svg></i><b data-en="Clock">时钟</b></span>
+                  <span class="sb-app sb-cal"><i><em data-en="MON">周一</em><strong>7</strong></i><b data-en="Calendar">日历</b></span>
+                  <span class="sb-app sb-sky"><i><svg><use href="#sb-sun"/></svg></i><b data-en="Weather">天气</b></span>
+                  <span class="sb-app sb-grey"><i><svg><use href="#sb-camera"/></svg></i><b data-en="Camera">相机</b></span>
+                  <span class="sb-app sb-light"><i><svg><use href="#sb-photo"/></svg></i><b data-en="Photos">照片</b></span>
+                  <span class="sb-app sb-green"><i><svg><use href="#sb-pin"/></svg></i><b data-en="Maps">地图</b></span>
+                  <span class="sb-app sb-yellow"><i><svg><use href="#icon-pen"/></svg></i><b data-en="Notes">备忘录</b></span>
+                  <span class="sb-app sb-grey"><i><svg><use href="#sb-sliders"/></svg></i><b data-en="Settings">设置</b></span>
+                  <span class="sb-app sb-target"><i><img src="assets/taotian-logo.png" alt=""></i><b data-en="Taobao">淘宝</b></span>
+                  <span class="sb-app sb-red"><i><svg><use href="#sb-music"/></svg></i><b data-en="Music">音乐</b></span>
+                  <span class="sb-app sb-blue"><i><svg><use href="#icon-mail"/></svg></i><b data-en="Mail">邮件</b></span>
+                  <span class="sb-app sb-dark"><i><svg><use href="#sb-calc"/></svg></i><b data-en="Calculator">计算器</b></span>
+                </div>
+                <div class="sb-dock">
+                  <span class="sb-app sb-green"><i><svg><use href="#sb-call"/></svg></i></span>
+                  <span class="sb-app sb-green"><i><svg><use href="#icon-chat"/></svg></i></span>
+                  <span class="sb-app sb-blue"><i><svg><use href="#sb-compass"/></svg></i></span>
+                  <span class="sb-app sb-light"><i><svg><use href="#sb-camera"/></svg></i></span>
+                </div>
+                <span class="sb-tap" aria-hidden="true"></span>
+              </div>
+              <div class="ph-app">
+
+              <div class="scene tb" data-scene="car" data-loop="8500">
+                <div class="tb-bar">
+                  <div class="tb-search"><svg class="tb-icon"><use href="#icon-search"/></svg><span class="tb-query" data-type-zh="机油" data-type-en="engine oil"></span><i class="tb-caret"></i></div>
+                  <span class="tb-go" data-en="Search">搜索</span>
+                </div>
+                <div class="tb-tabs"><b data-en="All">综合</b><span data-en="Sales">销量</span><span data-en="Price">价格</span><span data-en="Filter">筛选</span></div>
+                <div class="tb-car">
+                  <svg class="tb-car-art"><use href="#pic-car"/></svg>
+                  <div class="tb-car-copy">
+                    <span class="tb-kicker" data-en="Predicted car">预测车型</span>
+                    <b data-en="Compact SUV · 1.5T">紧凑型 SUV · 1.5T</b>
+                    <span class="tb-sub" data-en="Car profile matched">已匹配车型档案</span>
+                  </div>
+                  <span class="tb-switch" data-en="Change">切换</span>
+                </div>
+                <div class="tb-grid">
+                  <div class="tb-item"><div class="tb-img"><svg><use href="#pic-oil"/></svg></div><p class="tb-name" data-en="Synthetic oil 4L">全合成机油 4L</p><span class="tb-fit" data-en="Fits your car">适配爱车</span><p class="tb-price">¥<b>239</b></p></div>
+                  <div class="tb-item"><div class="tb-img"><svg><use href="#pic-filter"/></svg></div><p class="tb-name" data-en="Oil filter">机油滤清器</p><span class="tb-fit" data-en="Fits your car">适配爱车</span><p class="tb-price">¥<b>39</b></p></div>
+                  <div class="tb-item"><div class="tb-img"><svg><use href="#pic-wrench"/></svg></div><p class="tb-name" data-en="Oil change service">保养套餐 · 到店</p><span class="tb-fit" data-en="Fits your car">适配爱车</span><p class="tb-price">¥<b>168</b></p></div>
+                  <div class="tb-item"><div class="tb-img"><svg><use href="#pic-spray"/></svg></div><p class="tb-name" data-en="Engine cleaner">发动机清洗剂</p><span class="tb-fit" data-en="Fits your car">适配爱车</span><p class="tb-price">¥<b>45</b></p></div>
+                  <div class="tb-item"><div class="tb-img tb-img-alt"><svg><use href="#pic-oil"/></svg></div><p class="tb-name" data-en="Semi-synthetic oil 4L">半合成机油 4L</p><span class="tb-fit" data-en="Fits your car">适配爱车</span><p class="tb-price">¥<b>139</b></p></div>
+                  <div class="tb-item"><div class="tb-img tb-img-warm"><svg><use href="#pic-filter"/></svg></div><p class="tb-name" data-en="Air filter">空气滤清器</p><span class="tb-fit" data-en="Fits your car">适配爱车</span><p class="tb-price">¥<b>29</b></p></div>
+                </div>
+              </div>
+
+              <div class="scene tb" data-scene="ads" data-loop="8500">
+                <div class="tb-bar">
+                  <div class="tb-search"><svg class="tb-icon"><use href="#icon-search"/></svg><span class="tb-query" data-type-zh="跑步鞋" data-type-en="running shoes"></span><i class="tb-caret"></i></div>
+                  <span class="tb-go" data-en="Search">搜索</span>
+                </div>
+                <div class="tb-tabs"><b data-en="All">综合</b><span data-en="Sales">销量</span><span data-en="Price">价格</span><span data-en="Filter">筛选</span></div>
+                <ul class="tb-list">
+                  <li class="tb-row tb-row-ad">
+                    <div class="tb-img"><svg><use href="#pic-shoe"/></svg></div>
+                    <div class="tb-row-copy">
+                      <p class="tb-name"><em class="tb-ad" data-en="Ad">广告</em><span data-en="Light cushioned runners">轻量缓震跑鞋</span></p>
+                      <p class="tb-sales"><s class="tb-old" data-en="3 sold">已售 3</s><b class="tb-new" data-en="10k+ sold in store">全店已售 1万+</b></p>
+                      <p class="tb-price">¥<b>299</b></p>
+                    </div>
+                  </li>
+                  <li class="tb-row tb-row-ad tb-row-late">
+                    <div class="tb-img tb-img-alt"><svg><use href="#pic-shoe"/></svg></div>
+                    <div class="tb-row-copy">
+                      <p class="tb-name"><em class="tb-ad" data-en="Ad">广告</em><span data-en="Breathable trainers">透气网面训练鞋</span></p>
+                      <p class="tb-sales"><s class="tb-old" data-en="0 sold">已售 0</s><b class="tb-new" data-en="2k+ viewed">2千+人看过</b></p>
+                      <p class="tb-price">¥<b>199</b></p>
+                    </div>
+                  </li>
+                  <li class="tb-row">
+                    <div class="tb-img tb-img-warm"><svg><use href="#pic-shoe"/></svg></div>
+                    <div class="tb-row-copy">
+                      <p class="tb-name"><span data-en="Classic court sneakers">经典复古板鞋</span></p>
+                      <p class="tb-sales"><span data-en="5k+ sold">已售 5000+</span></p>
+                      <p class="tb-price">¥<b>259</b></p>
+                    </div>
+                  </li>
+                  <li class="tb-row">
+                    <div class="tb-img"><svg><use href="#pic-shoe"/></svg></div>
+                    <div class="tb-row-copy">
+                      <p class="tb-name"><span data-en="Trail running shoes">越野跑鞋</span></p>
+                      <p class="tb-sales"><span data-en="2k+ sold">已售 2000+</span></p>
+                      <p class="tb-price">¥<b>489</b></p>
+                    </div>
+                  </li>
+                  <li class="tb-row">
+                    <div class="tb-img tb-img-alt"><svg><use href="#pic-shoe"/></svg></div>
+                    <div class="tb-row-copy">
+                      <p class="tb-name"><span data-en="Everyday walking shoes">轻便健步鞋</span></p>
+                      <p class="tb-sales"><span data-en="8k+ sold">已售 8000+</span></p>
+                      <p class="tb-price">¥<b>169</b></p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="scene tb" data-scene="packet" data-loop="9500">
+                <div class="tb-bar">
+                  <div class="tb-search"><svg class="tb-icon"><use href="#icon-search"/></svg><span class="tb-query-static" data-en="down jacket">羽绒服</span></div>
+                  <span class="tb-go" data-en="Search">搜索</span>
+                </div>
+                <p class="tb-banner"><span data-en="Off-site channel exclusive">站外渠道专享</span></p>
+                <div class="tb-grid">
+                  <div class="tb-item"><div class="tb-img"><svg><use href="#pic-jacket"/></svg></div><p class="tb-name" data-en="Light down jacket">轻薄羽绒服</p><p class="tb-price">¥<b>399</b></p></div>
+                  <div class="tb-item"><div class="tb-img tb-img-alt"><svg><use href="#pic-jacket"/></svg></div><p class="tb-name" data-en="Hooded parka">连帽长款羽绒服</p><p class="tb-price">¥<b>699</b></p></div>
+                  <div class="tb-item"><div class="tb-img tb-img-warm"><svg><use href="#pic-jacket"/></svg></div><p class="tb-name" data-en="Down vest">羽绒马甲</p><p class="tb-price">¥<b>229</b></p></div>
+                  <div class="tb-item"><div class="tb-img"><svg><use href="#pic-jacket"/></svg></div><p class="tb-name" data-en="Kids’ down coat">儿童羽绒服</p><p class="tb-price">¥<b>259</b></p></div>
+                  <div class="tb-item"><div class="tb-img tb-img-warm"><svg><use href="#pic-jacket"/></svg></div><p class="tb-name" data-en="Short puffer">短款面包服</p><p class="tb-price">¥<b>459</b></p></div>
+                  <div class="tb-item"><div class="tb-img tb-img-alt"><svg><use href="#pic-jacket"/></svg></div><p class="tb-name" data-en="Down liner">羽绒内胆</p><p class="tb-price">¥<b>199</b></p></div>
+                </div>
+                <div class="ext">
+                  <div class="ext-tabs"><span data-en="Following">关注</span><b data-en="For you">推荐</b></div>
+                  <div class="ext-media"><svg class="icon icon-fill"><use href="#icon-play"/></svg></div>
+                  <p class="ext-caption" data-en="Winter outfits · picks of the week">冬季穿搭 · 本周好物</p>
+                  <div class="ext-card">
+                    <div class="tb-img"><svg><use href="#pic-jacket"/></svg></div>
+                    <span class="ext-card-name" data-en="Light down jacket">轻薄羽绒服</span>
+                    <span class="ext-go"><span data-en="Open Taobao">去淘宝看看</span><i class="ext-tap"></i></span>
+                  </div>
+                </div>
+                <div class="rp">
+                  <div class="rp-card">
+                    <span class="rp-seal" data-en="Open">开</span>
+                    <b class="rp-title" data-en="Double 11 red packet">双 11 红包</b>
+                    <span class="rp-sub" data-en="Added to your account">已发放到你的账户</span>
+                    <span class="rp-use" data-en="Use now">立即使用</span>
+                  </div>
+                </div>
+              </div>
+              </div>
+              <span class="ph-home"></span>
+            </div>
+          </div>
+
+          <div class="callouts-wrap">
+            <ul class="callouts" data-scene="car" role="list">
+              <li><b data-en="Recommended profile">推荐档案</b><span data-en="new handling logic">新增处理逻辑</span></li>
+              <li><b data-en="Predicted car">车型预测</b><span data-en="mapped to its profile">匹配对应档案</span></li>
+              <li><b data-en="Results page">结果页</b><span data-en="display logic updated">调整展示逻辑</span></li>
+            </ul>
+            <ul class="callouts" data-scene="ads" role="list">
+              <li><b data-en="Rule ①">规则版 ①</b><span data-en="shop’s total sales">全店成交件数</span></li>
+              <li><b data-en="Rule ②">规则版 ②</b><span data-en="item’s recent views">单品近期浏览人数</span></li>
+              <li><b data-en="Model-driven">算法优选版</b><span data-en="fields by model · default copy">模型组装字段 · 缺失用默认文案</span></li>
+            </ul>
+            <ul class="callouts" data-scene="packet" role="list">
+              <li><b data-en="Off-site entry">站外跳转</b><span data-en="channel identified">识别来源渠道</span></li>
+              <li><b data-en="Benefits engine">权益引擎</b><span data-en="joined to main search">接入主搜链路</span></li>
+              <li><b data-en="Layered buckets">分层分桶</b><span data-en="positive → full release">结果正向后全量</span></li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="device dev-wb" data-at="15-17">
+          <div class="window wb">
+            <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="window-title"><span data-en="Main-search Agent">主搜研发 Agent</span> · REQ-2048</span><span class="window-tag">Agent Teams</span></div>
+            <div class="wb-pipe">
+              <ol role="list">
+                <li data-en="Clarify">需求澄清</li>
+                <li data-en="Plan">方案确认</li>
+                <li data-en="Code">代码交付</li>
+                <li data-en="Staging">预发部署</li>
+                <li data-en="Test">测试</li>
+              </ol>
+              <span class="wb-token"></span>
+            </div>
+            <div class="window-body">
+              <div class="scene wb-flow" data-scene="flow" data-loop="10000">
+                <ol class="wb-log">
+                  <li><time>00:00</time><b>ticket.open</b><span data-en="REQ-2048 · results display">REQ-2048 · 结果页展示调整</span></li>
+                  <li><time>00:03</time><b>clarify</b><span data-en="3 questions → answered">3 个问题 → 已答复</span></li>
+                  <li data-tone="ok"><time>00:19</time><b>plan.approved</b><span data-en="plan v1 · owner signed off">方案 v1 · 负责人确认</span></li>
+                  <li><time>00:46</time><b>code.delivered</b><span>2 commits · CR ✓</span></li>
+                  <li data-tone="ok"><time>01:08</time><b>staging.verify</b><span data-en="build ⊇ approved commits">预发版本 ⊇ 已确认提交</span></li>
+                  <li data-tone="warn"><time>02:30</time><b>req.changed</b><span data-en="↺ back to plan approval">↺ 回到方案确认</span></li>
+                  <li data-tone="ok"><time>02:41</time><b>plan.approved</b><span data-en="plan v2 · evidence reused">方案 v2 · 复用已验收取证</span></li>
+                </ol>
+                <ul class="wb-artifacts" role="list">
+                  <li class="wb-art-head" data-en="Linked to this ticket">关联到本工单</li>
+                  <li><svg class="icon"><use href="#icon-check"/></svg><span data-en="Plan">方案</span></li>
+                  <li><svg class="icon"><use href="#icon-check"/></svg><span data-en="Evidence">取证材料</span></li>
+                  <li><svg class="icon"><use href="#icon-check"/></svg><span data-en="Code changes">代码变更</span></li>
+                  <li><svg class="icon"><use href="#icon-check"/></svg><span data-en="Staging build">预发版本</span></li>
+                </ul>
+              </div>
+
+              <div class="scene wb-evidence" data-scene="evidence" data-loop="10000">
+                <div class="wb-kb">
+                  <p class="wb-kb-head" data-en="Knowledge base · retrieved for REQ-2048">知识库 · 按工单检索</p>
+                  <span class="wb-chip" data-en="Business doc · display rules">业务文档 · 展示规则</span>
+                  <span class="wb-chip" data-en="Code knowledge · result assembly">代码知识 · 结果组装</span>
+                </div>
+                <div class="wb-code">
+                  <p class="wb-code-head" data-en="// live config · search.display">// 线上配置 · search.display</p>
+                  <p class="wb-check"><span class="k">switch</span><span class="v">show_profile_card</span></p>
+                  <p class="wb-check" data-state="ok"><span class="k">scope</span><span class="v" data-en="main search · selected categories">主搜 · 指定类目</span><svg class="icon"><use href="#icon-check"/></svg></p>
+                  <p class="wb-check" data-state="ok"><span class="k">priority</span><span class="v" data-en="experiment > default">实验配置 &gt; 默认配置</span><svg class="icon"><use href="#icon-check"/></svg></p>
+                  <p class="wb-check" data-state="warn"><span class="k">traffic</span><span class="v" data-en="no bucket evidence found">未找到分桶依据</span><b>?</b></p>
+                </div>
+                <div class="wb-decision">
+                  <p class="wb-q"><span data-en="Reuse config">复用配置</span><span class="wb-or">/</span><span data-en="Change code">修改代码</span></p>
+                  <p class="wb-flag" data-en="Thin evidence · may change business behavior">证据不足 · 可能改变业务行为</p>
+                  <p class="wb-ask"><span data-en="2 findings · 1 open question → owner">依据 2 条 · 待确认 1 项 → 负责人</span></p>
+                  <p class="wb-approved"><svg class="icon"><use href="#icon-check"/></svg><span data-en="Approved · deliver code">已确认 · 交付代码</span></p>
+                </div>
+              </div>
+
+              <div class="scene wb-eval" data-scene="eval" data-loop="9000">
+                <table class="wb-table">
+                  <thead><tr><th data-en="Sample">样本</th><th data-en="Ticket">工单</th><th data-en="Baseline">基线</th><th>CR</th><th data-en="Constraints">约束</th><th data-en="Path">路径</th></tr></thead>
+                  <tbody>
+                    <tr><td>HIST-01</td><td>●</td><td>●</td><td>●</td><td class="r ok">✓</td><td class="r ok">✓</td></tr>
+                    <tr><td>HIST-02</td><td>●</td><td>●</td><td>●</td><td class="r bad">✗</td><td class="r ok">✓</td></tr>
+                    <tr><td>HIST-03</td><td>●</td><td>●</td><td>●</td><td class="r ok">✓</td><td class="r ok">✓</td></tr>
+                    <tr><td>HIST-04</td><td>●</td><td>●</td><td>●</td><td class="r ok">✓</td><td class="r bad">✗</td></tr>
+                    <tr class="wb-new"><td>NEW-05</td><td colspan="5" data-en="+ outputs from a newly finished task">+ 新完成任务的实际产物</td></tr>
+                  </tbody>
+                </table>
+                <p class="wb-legend"><span class="bad">✗</span><span data-en="missed constraint / wrong path → fix rules, rerun">遗漏约束 / 选错路径 → 修正规则后回归</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device dev-meshy" data-at="18">
+          <div class="meshy-card">
+            <p class="meshy-bar"><span class="lights"><i></i><i></i><i></i></span><img class="meshy-mark" src="assets/meshy-logo.png" alt="" width="18" height="18"><span>~/meshy</span></p>
+            <div class="meshy-body">
+              <p class="term-cmd"><span class="term-prompt">~/meshy $</span> git log --oneline</p>
+              <p class="meshy-line"><b>2026.12</b><span data-en="joined · full-stack engineer · Shanghai">加入 · 全栈工程师 · 上海</span></p>
+              <p class="meshy-line meshy-tbd"><b>· · ·</b><span data-en="to be continued">未完待续</span><i class="meshy-caret"></i></p>
+            </div>
+          </div>
+        </div>
+        <div class="device dev-term" data-at="19-23">
+          <div class="window term">
+            <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="term-tabs"><span data-tab="warren">warren</span><span data-tab="hermes">mini-hermes</span><span data-tab="smartcs">smartcs</span><span data-tab="repomind">repomind</span></span></div>
+            <div class="window-body">
+              <div class="scene term-scene" data-scene="ls" data-loop="9000">
+                <p class="term-cmd"><span class="term-prompt">~ $</span> ls ~/projects</p>
+                <ul class="term-ls" role="list">
+                  <li><b>warren/</b><span data-en="local Agent runtime for long tasks">面向长任务的本地 Agent 运行时</span></li>
+                  <li><b>mini-hermes/</b><span data-en="Coding Agent with skills and memory">具备技能沉淀与长期记忆的 Coding Agent</span></li>
+                  <li><b>smartcs/</b><span data-en="AI console for after-sales support">面向电商售后的 AI 客服工作台</span></li>
+                  <li><b>repomind/</b><span data-en="docs and Q&amp;A for GitHub repositories">GitHub 仓库的代码文档与问答</span></li>
+                </ul>
+              </div>
+              <div class="scene term-scene" data-scene="warren" data-loop="9000">
+                <p class="term-cmd"><span class="term-prompt">~/warren $</span> warren replay --task 0x3f</p>
+                <div class="viz viz-tape">
+                  <svg viewBox="0 0 460 152">
+                    <defs>
+                      <clipPath id="tape-clip"><rect class="tape-reveal" x="0" y="50" width="460" height="60"/></clipPath>
+                      <marker id="tape-arrow" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow-head" d="M0 0 8 4 0 8z"/></marker>
+                    </defs>
+                    <g class="replay-arc">
+                      <path d="M310 58C300 18 36 18 26 56" marker-end="url(#tape-arrow)"/>
+                      <text x="168" y="20">fold(events) → state</text>
+                    </g>
+                    <g clip-path="url(#tape-clip)"><g class="cell"><rect x="4" y="62" width="44" height="40" rx="4"/><text class="seq" x="26" y="78">01</text><text class="name" x="26" y="94">task</text></g><g class="cell"><rect x="56" y="62" width="44" height="40" rx="4"/><text class="seq" x="78" y="78">02</text><text class="name" x="78" y="94">model</text></g><g class="cell"><rect x="108" y="62" width="44" height="40" rx="4"/><text class="seq" x="130" y="78">03</text><text class="name" x="130" y="94">read</text></g><g class="cell"><rect x="160" y="62" width="44" height="40" rx="4"/><text class="seq" x="182" y="78">04</text><text class="name" x="182" y="94">write</text></g><g class="cell" data-kind="ext"><rect x="212" y="62" width="44" height="40" rx="4"/><text class="seq" x="234" y="78">05</text><text class="name" x="234" y="94">push</text></g><g class="cell" data-kind="resume"><rect x="288" y="62" width="44" height="40" rx="4"/><text class="seq" x="310" y="78">06</text><text class="name" x="310" y="94">resume</text></g><g class="cell" data-kind="ext"><rect x="340" y="62" width="44" height="40" rx="4"/><text class="seq" x="362" y="78">07</text><text class="name" x="362" y="94">verify</text></g><g class="cell" data-kind="done"><rect x="392" y="62" width="44" height="40" rx="4"/><text class="seq" x="414" y="78">08</text><text class="name" x="414" y="94">done</text></g></g>
+                    <g class="cut"><line x1="270" y1="52" x2="270" y2="112"/><text x="270" y="126">kill -9</text></g>
+                    <text class="tape-file" x="4" y="148" text-anchor="start">events.sqlite · append-only</text>
+                  </svg>
+                  <p class="replay-policy">
+                    <span class="replay-title" data-en="On resume">恢复时</span>
+                    <span class="policy"><b>read</b><span data-en="re-run">重跑</span></span>
+                    <span class="policy"><b>write</b><span data-en="re-run">重跑</span></span>
+                    <span class="policy policy-ext"><b>external</b><span data-en="check remote first">先核实远端</span></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="scene term-scene" data-scene="hermes" data-loop="9000">
+                <p class="term-cmd"><span class="term-prompt">~/mini-hermes $</span> hermes skills --recent</p>
+                <div class="viz viz-loop">
+                  <svg viewBox="0 0 200 170">
+                    <circle class="ring" cx="100" cy="85" r="58"/>
+                    <g class="orbit"><circle cx="100" cy="27" r="3.5"/></g>
+                    <g class="node"><rect x="77" y="17" width="46" height="20" rx="10"/><text x="100" y="30.5" data-en="Session">会话</text></g>
+                    <g class="node"><rect x="135" y="75" width="46" height="20" rx="10"/><text x="158" y="88.5" data-en="Review">复盘</text></g>
+                    <g class="node node-hot"><rect x="77" y="133" width="46" height="20" rx="10"/><text x="100" y="146.5" data-en="Distill">沉淀</text></g>
+                    <g class="node"><rect x="19" y="75" width="46" height="20" rx="10"/><text x="42" y="88.5" data-en="Load">加载</text></g>
+                    <text class="loop-core" x="100" y="82" data-en="experience">经验</text>
+                    <text class="loop-core" x="100" y="97">→ skill</text>
+                  </svg>
+                  <div class="skill-panel">
+                    <p class="skill-head">skills/</p>
+                    <ul role="list">
+                      <li class="skill-fresh"><span>run-tests</span><em>v3</em></li>
+                      <li><span>db-migrate</span><em>v2</em></li>
+                      <li><span>release-notes</span><em>v1</em></li>
+                    </ul>
+                    <p class="skill-head">memory/</p>
+                    <ul role="list">
+                      <li><span data-en="pref: reply in Chinese">偏好：用中文回复</span></li>
+                      <li><span data-en="fix: pnpm, not npm">纠正：用 pnpm</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scene term-scene" data-scene="smartcs" data-loop="9000">
+                <p class="term-cmd"><span class="term-prompt">~/smartcs $</span> smartcs case --follow</p>
+                <div class="viz viz-case">
+                  <p class="case-msg"><span class="case-who" data-en="Customer">用户</span><span data-en="Order 8124 hasn’t shipped. I’d like a refund.">订单 8124 还没发货，申请退款</span></p>
+                  <ol class="case-plan" role="list">
+                    <li data-state="done"><span data-en="Look up order">查询订单</span><em data-en="not shipped">未发货</em></li>
+                    <li data-state="done"><span data-en="Check after-sales rules">核验售后规则</span><em data-en="eligible">可退款</em></li>
+                    <li data-state="hold"><span data-en="Issue refund">发起退款</span><em data-en="awaiting confirmation">待用户确认</em></li>
+                  </ol>
+                  <p class="case-foot"><code>idem_key: refund-8124</code><span data-en="audit logged">已写入审计</span></p>
+                </div>
+              </div>
+
+              <div class="scene term-scene" data-scene="repomind" data-loop="9000">
+                <p class="term-cmd"><span class="term-prompt">~/repomind $</span> repomind ask</p>
+                <div class="viz viz-graph">
+                  <p class="graph-q"><b>Q</b><span data-en="How is the index built?">索引是怎么构建的？</span></p>
+                  <svg viewBox="0 0 420 200">
+                    <g class="edges"><line x1="60" y1="40" x2="150" y2="95"/><line x1="150" y1="95" x2="55" y2="165"/><line x1="150" y1="95" x2="215" y2="170"/><line x1="255" y1="55" x2="390" y2="70"/><line x1="390" y1="70" x2="310" y2="125"/><line x1="310" y1="125" x2="215" y2="170"/><line x1="55" y1="165" x2="215" y2="170"/></g>
+                    <g class="edges-hot"><line x1="60" y1="40" x2="150" y2="95"/><line x1="150" y1="95" x2="255" y2="55"/><line x1="255" y1="55" x2="310" y2="125"/></g>
+                    <circle class="target-pulse" cx="310" cy="125" r="7"/>
+                    <g class="nodes"><g class="hot"><circle cx="60" cy="40" r="6"/><text x="60" y="26" text-anchor="middle">answer()</text></g><g class="hot"><circle cx="150" cy="95" r="6"/><text x="150" y="117" text-anchor="middle">retrieve()</text></g><g><circle cx="55" cy="165" r="5"/><text x="55" y="187" text-anchor="middle">WikiPage</text></g><g class="hot"><circle cx="255" cy="55" r="6"/><text x="255" y="39" text-anchor="middle">CodeGraph</text></g><g><circle cx="215" cy="170" r="5"/><text x="215" y="192" text-anchor="middle">Symbol</text></g><g><circle cx="390" cy="70" r="5"/><text x="390" y="54" text-anchor="middle">Parser</text></g><g class="hot target"><circle cx="310" cy="125" r="7"/><text x="323" y="129" text-anchor="start">build_index()</text></g></g>
+                    <path class="cite-lead" d="M313 133 330 158"/>
+                    <g class="cite"><rect x="300" y="158" width="112" height="22" rx="4"/><text x="310" y="173" text-anchor="start">↳ indexer.py:42</text></g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud" data-at="1-6 11 18">
+          <p class="hud-line"><span>2021</span><span class="hud-track"><i class="hud-fill" id="hud-fill"></i><i class="hud-dot" id="hud-dot"></i></span><span>2027</span></p>
+          <dl class="hud-stats">
+            <div><dt data-en="Year">年份</dt><dd id="hud-year">2021</dd></div>
+            <div><dt data-en="Cities">城市</dt><dd id="hud-cities">1</dd></div>
+            <div><dt data-en="Distance">直线里程</dt><dd><span id="hud-km">0</span><small>km</small></dd></div>
           </dl>
         </div>
-
-        <div class="hero-bottom">
-          <div class="hero-copy">
-            <p class="hero-role" data-en="AI Application & Agent Engineering">AI 应用开发与 Agent 工程</p>
-            <p class="hero-lead" data-en="I’m a software engineering master’s student at Southeast University. At Taotian and Tencent, I’ve worked on AI-assisted development workflows and Agent platforms. I focus on how agents execute, recover, and can be tested.">东南大学软件工程硕士在读。我在淘天和腾讯参与过 AI 研发流程与 Agent 平台建设，关注 Agent 如何执行任务、从中断中恢复，以及怎样验证它的行为。</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#experience">
-                <span data-en="View experience">查看实习经历</span>
-                <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
-              </a>
-              <a class="button button-ghost" href="#projects">
-                <span data-en="View projects">查看项目</span>
-                <svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <figure class="trace" aria-labelledby="trace-caption">
-            <figcaption class="trace-bar">
-              <span id="trace-caption" data-en="Agent runtime · execution trace">Agent 运行时 · 执行轨迹</span>
-              <span class="trace-live" aria-hidden="true">LIVE</span>
-            </figcaption>
-            <ol class="trace-log" id="trace-log" role="list">
-              <li><time>00.000</time><b>task.received</b><span>staging deploy #4821</span></li>
-              <li><time>00.112</time><b>plan</b><span>review → authorize → deploy → verify</span></li>
-              <li><time>00.438</time><b>tool.call</b><span>code_review(diff=#4821)</span></li>
-              <li data-tone="ok"><time>01.902</time><b>tool.result</b><span>approved · 214 ms</span></li>
-              <li><time>02.015</time><b>state.commit</b><span>cas v41 → v42</span></li>
-              <li data-tone="warn"><time>02.270</time><b>interrupted</b><span>worker restarted</span></li>
-              <li><time>02.871</time><b>resume</b><span>checkpoint v42 · reuse artifact</span></li>
-              <li data-tone="ok"><time>04.330</time><b>eval</b><span>version check passed</span></li>
-              <li data-tone="ok"><time>04.331</time><b>done</b><span>4 steps · 0 duplicate writes</span></li>
-            </ol>
-            <ul class="trace-phases" id="trace-phases" role="list">
-              <li data-en="Execute">执行</li>
-              <li data-en="Recover">恢复</li>
-              <li data-en="Verify">验证</li>
-            </ul>
-          </figure>
-        </div>
+        <p class="stage-note" data-at="7-10 12-18 20-23" data-en="Illustration · UI, conversations and data are fictional">示意动画 · 界面、对话与数据均为虚构</p>
       </div>
-    </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track" id="ticker-track">
-        <div class="ticker-group">
-          <span class="ticker-label">@Taotian</span><span>Java</span><span>Spring Boot</span><span>MyBatis</span><span>HSF / RPC</span><span>MySQL</span>
-          <span class="ticker-label">@Tencent IEG</span><span>TypeScript</span><span>Bun</span><span>Node.js</span><span>Playwright</span><span>Redis</span><span>Docker</span>
-          <span class="ticker-label">@Projects</span><span>Tauri</span><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>Qdrant</span><span>PostgreSQL</span><span>SQLite FTS5</span><span>React</span><span>Vue</span>
-        </div>
-      </div>
-    </div>
+      <nav class="story-nav" id="story-nav" aria-label="故事线导航" data-en-label="Story navigation">
+        <button class="sn-step" type="button" id="beat-prev" aria-label="上一节" data-en-label="Previous"><svg class="icon sn-up" aria-hidden="true"><use href="#icon-down"/></svg></button>
+        <ol role="list">
+          <li><a href="#education" data-range="0-2" data-en="Nanjing">南京</a></li>
+          <li><a href="#experience" data-range="3 6-10" data-en="Shenzhen">深圳</a></li>
+          <li><a href="#beat-hangzhou" data-range="4 11-17" data-en="Hangzhou">杭州</a></li>
+          <li><a href="#beat-shanghai" data-range="5 18" data-en="Shanghai">上海</a></li>
+          <li><a href="#projects" data-range="19-23" data-en="Projects">项目</a></li>
+        </ol>
+        <button class="sn-step" type="button" id="beat-next" aria-label="下一节" data-en-label="Next"><svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></button>
+      </nav>
 
-    <section class="wrap section" id="experience" aria-labelledby="experience-title">
-      <header class="section-head reveal">
-        <span class="section-index" aria-hidden="true">01</span>
-        <h2 id="experience-title" data-en="Experience">实习经历</h2>
-        <p data-en="AI-assisted development and Agent platforms">AI 研发流程与 Agent 平台</p>
-      </header>
-      <div class="experience-list">
-        <article class="experience reveal">
-          <div class="experience-meta">
-            <p class="date"><time datetime="2026-09">2026.09</time><span aria-hidden="true"> — </span><span data-en="Present">至今</span></p>
-            <div class="experience-company">
-              <!-- Symbol from the Taotian Group careers site (https://talent.taotian.com/). -->
-              <img class="organization-logo" src="assets/taotian-logo.png" alt="" width="44" height="44">
-              <h3 data-en="Taotian Group">淘天集团</h3>
-            </div>
-            <p class="role" data-en="AI Application Development Intern">AI 应用研发实习生</p>
-            <p class="place" data-en="Hangzhou">杭州</p>
-          </div>
-          <div class="experience-body">
-            <p class="experience-lead" data-en="Developed backend features for Taobao’s main search and brought a development Agent into real search requirements. Business knowledge, source code, and live configuration feed the workflow, taking each requirement from ticket to a change ready for staging tests.">负责淘宝主搜服务端业务开发，推进研发 Agent 在真实搜索需求中落地。将业务知识、源码和线上配置接入研发流程，支持从需求工单到预发待测的交付。</p>
-            <ul class="contributions" role="list">
-              <li><strong data-en="Development Agent workflow">研发 Agent 工作流</strong><span data-en="Designed the main-search development Agent workflow. The Agent works out requirements and implementation paths from business context, and a state machine manages task progress and stage acceptance. When the evidence at hand cannot settle a question that would change business behavior, the Agent compiles its reasoning for the owner and makes the change only under the approved plan.">设计并推进主搜研发 Agent 工作流。Agent 结合业务上下文判断需求和实现路径，状态机管理任务推进与阶段验收；对现有证据无法判定、且会改变业务行为的问题，由 Agent 整理依据交负责人确认，按获批方案执行变更。</span></li>
-              <li><strong data-en="Search domain rules">业务经验规则化</strong><span data-en="Worked on search strategy, channel integration, and result display, making channel rules and display strategies configurable for experiment switching and rollback. Turned this experience into planning rules for the Agent: trace each switch through the source to check its scope, precedence, and traffic conditions before deciding whether to reuse existing configuration or change code.">负责搜索策略、渠道接入和结果展示相关需求，将渠道规则与展示策略配置化，支持实验切换与回退。基于这些开发经验为 Agent 制定方案规则，要求它沿源码核对开关的生效范围、优先级和流量条件，再决定复用现有配置还是修改代码。</span></li>
-              <li><strong data-en="Handoff &amp; recovery">交接、恢复与验收</strong><span data-en="Linked plans, evidence, and code changes to each task. After a requirement is revised, work continues from the reconfirmed plan; after an interruption, accepted stage outputs are reused. After deployment, a check confirms the released version contains the approved commits.">将方案、取证材料和代码变更关联到当次任务。需求修订后按重新确认的方案推进，中断后复用已验收的阶段产物；部署后核对本次发布的实际版本是否包含获批提交。</span></li>
-              <li><strong data-en="Plan regression eval">方案回归评测</strong><span data-en="Built a regression set from historical requirements, pairing original tickets with the actual code changes and business acceptance criteria to check whether the Agent missed key constraints or chose the wrong implementation path. Problems found in trial runs become new cases for validating later changes to evidence gathering and planning rules.">用历史需求建立方案回归评测，将原始工单、实际代码变更和业务验收条件配对，检查 Agent 是否漏掉关键约束或选错实现路径。试跑中发现的问题补为回归用例，用于验证后续取证和方案规则的改动。</span></li>
-            </ul>
-            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>Java</li><li>Spring Boot</li><li>MyBatis</li><li>HSF / RPC</li><li>MySQL</li></ul>
+      <div class="beats">
+        <!-- 0 · Opening -->
+        <article class="beat beat-hero" aria-labelledby="hero-title">
+          <div class="beat-card">
+            <p class="hero-status"><span class="pulse" aria-hidden="true"></span><span data-en="Joining Meshy AI · Shanghai">即将加入 Meshy AI · 上海</span></p>
+            <h1 id="hero-title" lang="en"><span class="line"><span>Xianwei</span></span> <span class="line line-guo"><span><em>Guo</em><span class="dot">.</span></span></span></h1>
+            <p class="hero-sub"><span data-en="AI Application & Agent Engineering">AI 应用开发与 Agent 工程</span></p>
+            <p class="hero-lead" data-en="Xianwei Guo is a master’s student in software engineering at Southeast University. Internships at Tencent IEG and Taotian Group covered a cloud Agent platform, Taobao’s main search backend, and a development Agent; from December 2026, a full-stack engineer at Meshy AI.">东南大学软件工程硕士在读，先后于腾讯 IEG 与淘天集团实习，参与云端 Agent 平台、淘宝主搜服务端及研发 Agent 的建设；2026 年 12 月起加入 Meshy AI，担任全栈工程师。</p>
+            <dl class="brief">
+              <div class="brief-row">
+                <dt data-en="Education">教育</dt>
+                <dd>
+                  <ul class="brief-edu" role="list">
+                    <li><img class="org-mark" src="assets/seu-emblem.png" alt="" width="28" height="28"><span class="b-name" data-en="Southeast University">东南大学</span><span class="b-meta" data-en="M.S. SE · exam exempt">软件工程硕士 · 推免</span><span class="b-date">2025 — 2028</span></li>
+                    <li><img class="org-mark" src="assets/nuist-emblem.png" alt="" width="28" height="28"><span class="b-name" data-en="NUIST">南京信息工程大学</span><span class="b-meta" data-en="B.S. SE · GPA 4.0 · 1/80">软件工程本科 · GPA 4.0 · 1/80</span><span class="b-date">2021 — 2025</span></li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="brief-row">
+                <dt data-en="Experience">经历</dt>
+                <dd>
+                  <ol class="brief-track" role="list">
+                    <li><time>2026.06</time><span class="b-org"><img class="org-mark" src="assets/tencent-logo.png" alt="" width="22" height="22"><b data-en="Tencent IEG">腾讯 IEG</b></span><span class="b-meta" data-en="Backend intern">后台开发实习生</span></li>
+                    <li><time>2026.09</time><span class="b-org"><img class="org-mark" src="assets/taotian-logo.png" alt="" width="22" height="22"><b data-en="Taotian Group">淘天集团</b></span><span class="b-meta" data-en="AI application intern">AI 应用研发实习生</span></li>
+                    <li class="is-now"><time>2026.12</time><span class="b-org"><img class="org-mark is-full" src="assets/meshy-logo.png" alt="" width="22" height="22"><b>Meshy AI</b></span><span class="b-meta" data-en="Full-stack engineer">全栈工程师</span></li>
+                  </ol>
+                </dd>
+              </div>
+              <div class="brief-row">
+                <dt data-en="Focus">方向</dt>
+                <dd data-en="Agent runtimes · long tasks and recovery · evaluation · full stack">Agent 运行时 · 长任务与中断恢复 · 评测 · 全栈</dd>
+              </div>
+            </dl>
+            <a class="scroll-cue" href="#education"><span data-en="Scroll to follow the route">向下滚动，沿着路线回看</span><svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
           </div>
         </article>
 
-        <article class="experience reveal">
-          <div class="experience-meta">
-            <p class="date"><time datetime="2026-06">2026.06</time><span aria-hidden="true"> — </span><time datetime="2026-09">2026.09</time></p>
-            <div class="experience-company">
-              <!-- Tencent corporate symbol (https://www.tencent.com/newsroom/media-resources/logos/). -->
-              <img class="organization-logo" src="assets/tencent-logo.png" alt="" width="44" height="44">
-              <h3 data-en="Tencent IEG">腾讯 IEG</h3>
-            </div>
-            <p class="role" data-en="Backend Development Intern">后台开发实习生</p>
-            <p class="place" data-en="Shenzhen">深圳</p>
+        <!-- 1–5 · The route -->
+        <article class="beat beat-city" id="education" aria-labelledby="b-nuist">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Nanjing">南京</span><span class="k-date">2021.09</span></p>
+            <div class="beat-org"><img class="organization-logo" src="assets/nuist-emblem.png" alt="" width="44" height="44"><h2 id="b-nuist" data-en="Nanjing University of Information Science & Technology">南京信息工程大学</h2></div>
+            <p class="beat-role" data-en="B.S. in Software Engineering · 2021.09 — 2025.07">软件工程 · 本科 · 2021.09 — 2025.07</p>
+            <dl class="beat-facts"><div><dt>GPA</dt><dd>4.0 / 5.0</dd></div><div><dt data-en="Rank">专业排名</dt><dd>1 / 80</dd></div></dl>
           </div>
-          <div class="experience-body">
-            <p class="experience-lead" data-en="Worked on a multi-user cloud Agent platform built with TypeScript. The platform provides shared session execution, tool integration, and sandboxes, and supports long-running tasks across turns, browser automation, and web page and slide generation.">参与基于 TypeScript 的云端多用户 Agent 平台建设。平台提供统一的会话执行、工具接入与沙箱能力，支持跨轮长任务、浏览器自动化，以及网页和 PPT 生成。</p>
-            <ul class="contributions" role="list">
-              <li><strong data-en="Goal mode for long tasks">Goal 长任务模式</strong><span data-en="Designed and shipped Goal mode, which extends single-turn Agent runs into persistent tasks that continue across turns. Built on the session state machine and an end-of-turn hook, a separate Evaluator decides whether the task is done, while CAS-based idempotency, distributed locks, and scheduled sweeps handle concurrent progress across instances and recovery after restarts.">负责 Goal 长任务执行模式的设计与落地，将单轮 Agent 执行扩展为可跨轮自动续跑的持久化任务。基于会话状态机和轮次结束钩子，引入独立 Evaluator 判断任务是否完成，并结合 CAS 幂等控制、分布式锁与定时巡检，处理多实例并发推进和进程重启后的任务恢复。</span></li>
-              <li><strong data-en="Browser sandbox &amp; handoff">浏览器沙箱与人工接管</strong><span data-en="Helped connect browser actions to the Agent’s tool system, with remote preview and user takeover at steps such as login and confirmation. Improved session reuse and login-state recovery so the Agent can carry on with later web tasks in an isolated environment.">参与浏览器沙箱与人工接管能力建设，将浏览器操作接入 Agent 工具体系，支持用户远程预览并在登录、确认等环节接管。完善会话复用与登录态恢复，使 Agent 能在隔离环境中接续执行后续网页任务。</span></li>
-              <li><strong data-en="AI slide generation">AI PPT 生成与编辑</strong><span data-en="Owned the slide generation and editing module. A structured draft serves as the intermediate format linking AI generation, in-page preview and editing, and PPT export. Added template reuse and worked on template-based generation and export quality, so generated decks stay editable and ready to deliver.">负责 AI PPT 生成与编辑模块开发，以结构化文稿为中间表示，衔接 AI 生成、页面预览编辑与 PPT 导出。支持模板复用，并参与模板化生成与导出质量优化，使生成内容可继续编辑和交付。</span></li>
-              <li><strong data-en="Platform core &amp; web generation">平台核心链路与网页生成</strong><span data-en="Worked on the platform’s core path, including the runtime, streaming execution, tool calls, and multi-model support. Owned iterations of AI web page generation and its integration with the runtime, tools, and frontend, handling errors and stability issues during generation.">参与 Runtime、流式执行、工具调用及多模型适配开发，负责 AI 网页生成能力迭代。完成网页生成与平台运行时、工具及前端交互的集成，处理生成过程中的异常与稳定性问题。</span></li>
-            </ul>
+        </article>
+        <article class="beat beat-city" aria-labelledby="b-seu">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Nanjing">南京</span><span class="k-date">2025.09</span></p>
+            <div class="beat-org"><img class="organization-logo" src="assets/seu-emblem.png" alt="" width="44" height="44"><h2 id="b-seu" data-en="Southeast University">东南大学</h2></div>
+            <p class="beat-role" data-en="M.S. in Software Engineering · 2025.09 — 2028.06 (expected)">软件工程 · 硕士 · 2025.09 — 2028.06（预计）</p>
+            <dl class="beat-facts"><div><dt data-en="Admission">录取方式</dt><dd data-en="Recommended, exam exempt">推荐免试</dd></div></dl>
+          </div>
+        </article>
+        <article class="beat beat-city" aria-labelledby="b-tencent">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Shenzhen">深圳</span><span class="k-date">2026.06</span></p>
+            <div class="beat-org"><img class="organization-logo" src="assets/tencent-logo.png" alt="" width="44" height="44"><h2 id="b-tencent" data-en="Tencent IEG">腾讯 IEG</h2></div>
+            <p class="beat-role" data-en="Backend Development Intern · 2026.06 — 2026.09">后台开发实习生 · 2026.06 — 2026.09</p>
+            <p class="beat-text" data-en="Worked on a multi-user cloud Agent platform: long tasks across turns, browser automation, and content generation.">参与建设云端多用户 Agent 平台：跨轮长任务、浏览器操作与内容生成。</p>
+          </div>
+        </article>
+        <article class="beat beat-city" aria-labelledby="b-taotian">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Hangzhou">杭州</span><span class="k-date">2026.09</span></p>
+            <div class="beat-org"><img class="organization-logo" src="assets/taotian-logo.png" alt="" width="44" height="44"><h2 id="b-taotian" data-en="Taotian Group">淘天集团</h2></div>
+            <p class="beat-role" data-en="AI Application Development Intern · 2026.09 — 2026.11">AI 应用研发实习生 · 2026.09 — 2026.11</p>
+            <p class="beat-text" data-en="Developed the server side of Taobao’s main search and built a development Agent for main-search requirements.">负责淘宝主搜服务端开发，并建设主搜研发 Agent。</p>
+          </div>
+        </article>
+        <article class="beat beat-city" aria-labelledby="b-meshy">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin pin-now" aria-hidden="true"></span><span data-en="Shanghai">上海</span><span class="k-date" data-en="2026.12 — now">2026.12 — 至今</span></p>
+            <div class="beat-org">
+              <!-- App icon from the Meshy AI website (https://www.meshy.ai/). -->
+              <img class="organization-logo is-full" src="assets/meshy-logo.png" alt="" width="44" height="44"><h2 id="b-meshy">Meshy AI</h2></div>
+            <p class="beat-role" data-en="Full-Stack Engineer · Shanghai">全栈工程师 · 上海</p>
+            <p class="beat-text" data-en="From Nanjing to Shanghai: four cities and about 2,374 km in straight lines since 2021.">从南京出发，2021 年至今经过四座城市，直线距离约 2,374 公里。</p>
+          </div>
+        </article>
+
+        <!-- 6–10 · Shenzhen, Tencent IEG -->
+        <article class="beat beat-chapter" id="experience" aria-labelledby="c-tencent">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Shenzhen">深圳</span><span class="k-date">2026.06 — 2026.09</span></p>
+            <div class="beat-org"><img class="organization-logo" src="assets/tencent-logo.png" alt="" width="44" height="44"><h2 id="c-tencent" data-en="Tencent IEG">腾讯 IEG</h2></div>
+            <p class="beat-role" data-en="Backend Development Intern">后台开发实习生</p>
+            <p class="beat-lead" data-en="Worked on a multi-user cloud Agent platform built with TypeScript. It provides shared session execution, tool calling, and sandboxes, and supports long tasks across turns, browser automation, and content generation.">参与建设基于 TypeScript 的云端多用户 Agent 平台。平台提供统一的会话执行、工具调用和沙箱环境，支持跨轮长任务、浏览器操作和内容生成。</p>
             <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>TypeScript</li><li>Bun</li><li>Node.js</li><li>Playwright</li><li>Redis</li><li>Docker</li></ul>
           </div>
         </article>
-      </div>
-    </section>
+        <article class="beat beat-step" data-scene="goal">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">C1</span><span data-en="Tencent IEG">腾讯 IEG</span></p>
+            <h3 class="step-title" data-en="Goal mode for long tasks">Goal 长任务模式</h3>
+            <p class="step-text" data-en="Designed and shipped Goal mode, which lets an Agent keep working across turns on its own. A task starts with a goal and acceptance criteria; after each turn, a session hook triggers a separate Evaluator that checks progress and the turn’s outputs. If they pass, the task ends; otherwise the Agent continues with what is left. Distributed locks and CAS keep state updates safe when several instances advance the same task.">负责设计并落地 Goal 模式，把 Agent 执行扩展为跨轮自动续跑。任务开始时设定目标和验收条件，每轮结束后由会话钩子触发独立的 Evaluator，根据任务进度和本轮产物验收：通过则结束任务，否则续跑未完成项。多实例并发推进时，用分布式锁与 CAS 控制状态更新。</p>
 
-    <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <header class="section-head reveal">
-        <span class="section-index" aria-hidden="true">02</span>
-        <h2 id="projects-title" data-en="Selected projects">精选项目</h2>
-        <p data-en="Long-running agent runtime, local Agent tooling, e-commerce support, and codebase exploration">长时 Agent 运行时、本地 Agent 工具、电商售后与代码库理解</p>
-      </header>
-      <div class="project-grid">
-        <article class="project project-wide reveal" data-spotlight>
-          <figure class="project-visual">
-            <figcaption><span class="project-no" aria-hidden="true">P/01</span><span data-en="Event log &amp; crash recovery">事件日志与断点恢复</span></figcaption>
-            <div class="viz viz-tape">
-              <svg viewBox="0 0 460 152" aria-hidden="true">
-                <defs>
-                  <clipPath id="tape-clip"><rect class="tape-reveal" x="0" y="50" width="460" height="60"/></clipPath>
-                  <marker id="tape-arrow" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow-head" d="M0 0 8 4 0 8z"/></marker>
-                </defs>
-                <g class="replay">
-                  <path d="M310 58C300 18 36 18 26 56" marker-end="url(#tape-arrow)"/>
-                  <text x="168" y="20">fold(events) → state</text>
-                </g>
-                <g clip-path="url(#tape-clip)"><g class="cell"><rect x="4" y="62" width="44" height="40" rx="4"/><text class="seq" x="26" y="78">01</text><text class="name" x="26" y="94">task</text></g><g class="cell"><rect x="56" y="62" width="44" height="40" rx="4"/><text class="seq" x="78" y="78">02</text><text class="name" x="78" y="94">model</text></g><g class="cell"><rect x="108" y="62" width="44" height="40" rx="4"/><text class="seq" x="130" y="78">03</text><text class="name" x="130" y="94">read</text></g><g class="cell"><rect x="160" y="62" width="44" height="40" rx="4"/><text class="seq" x="182" y="78">04</text><text class="name" x="182" y="94">write</text></g><g class="cell" data-kind="ext"><rect x="212" y="62" width="44" height="40" rx="4"/><text class="seq" x="234" y="78">05</text><text class="name" x="234" y="94">push</text></g><g class="cell" data-kind="resume"><rect x="288" y="62" width="44" height="40" rx="4"/><text class="seq" x="310" y="78">06</text><text class="name" x="310" y="94">resume</text></g><g class="cell" data-kind="ext"><rect x="340" y="62" width="44" height="40" rx="4"/><text class="seq" x="362" y="78">07</text><text class="name" x="362" y="94">verify</text></g><g class="cell" data-kind="done"><rect x="392" y="62" width="44" height="40" rx="4"/><text class="seq" x="414" y="78">08</text><text class="name" x="414" y="94">done</text></g></g>
-                <g class="cut"><line x1="270" y1="52" x2="270" y2="112"/><text x="270" y="126">kill -9</text></g>
-                <text class="tape-file" x="4" y="148" text-anchor="start">events.sqlite<tspan data-en=" · append-only"> · 只追加</tspan></text>
-              </svg>
-              <p class="replay-policy">
-                <span class="replay-title" data-en="On resume">恢复时</span>
-                <span class="policy"><b>read</b><span data-en="re-run">重跑</span></span>
-                <span class="policy"><b>write</b><span data-en="re-run">重跑</span></span>
-                <span class="policy policy-ext"><b>external</b><span data-en="check remote first">先核实远端</span></span>
-              </p>
-            </div>
-          </figure>
-          <div class="project-copy">
-            <h3>Warren</h3>
-            <p class="project-intro" data-en="A reliable runtime for long-horizon autonomous agents. It stays resident on a personal Mac and runs long tasks in the background without supervision.">高可靠的长时程自主 Agent 运行时，常驻在个人电脑上，在后台无人值守地执行长任务。</p>
-            <p class="project-detail" data-en="Every step of a task is written in order to a SQLite log, so a task picks up where it stopped after the process is killed, the machine sleeps, or it restarts. On recovery, external actions such as pushing code or opening a PR are not redone; the model first checks the remote state. Commands run in a macOS sandbox with no network and no access to secrets, and actions that need credentials go through the main process, with optional human approval.">任务的每一步按顺序写入 SQLite 日志，进程被强杀、电脑休眠或重启后，任务从中断处继续。恢复时，推送代码、开 PR 等对外操作不重做，先由模型核实远端结果。命令运行在 macOS 沙箱中，默认断网、读不到密钥，需要凭证的操作由主程序代为执行，可以要求人工审批。</p>
-            <dl class="project-stats">
-              <div><dt data-en="random kill -9 runs, 0 duplicate actions">次随机强杀，0 次重复操作</dt><dd>519</dd></div>
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="browser">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">C2</span><span data-en="Tencent IEG">腾讯 IEG</span></p>
+            <h3 class="step-title" data-en="Browser sandbox and human takeover">浏览器沙箱与人工接管</h3>
+            <p class="step-text" data-en="Helped build the browser capability: navigation, clicks, and scrolling run through Tencent Cloud sandboxes and Playwright, and users can watch and take over the browser live. On a login page the Agent asks the user to sign in, then continues in the same browser session once they confirm. Sandboxes are bound to sessions and login state to users; cookies are encrypted in the database so the same user can reuse them across sessions.">参与浏览器能力建设，基于腾讯云沙箱和 Playwright 把页面跳转、点击、滚动等操作接入 Agent，用户可以实时查看并接管浏览器。遇到登录页时 Agent 提示用户操作，用户确认完成后在原浏览器会话中续跑。沙箱按会话绑定，登录态按用户绑定，Cookie 加密存入数据库，供同一用户跨会话复用。</p>
+
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="slides">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">C3</span><span data-en="Tencent IEG">腾讯 IEG</span></p>
+            <h3 class="step-title" data-en="AI slides: generate, edit, export">AI PPT 生成与在线编辑</h3>
+            <p class="step-text" data-en="Owned the module end to end. One structured document model holds layout, content elements, and styles, linking Agent generation, web preview, online editing, and PPT export. Designed a set of layout templates for the Agent to choose and fill, with font sizes adjusted to text length. On export, page elements and styles map to PPT objects, so edits made online to content and layout are kept.">独立负责模块的全流程开发。用统一的结构化文稿模型承载页面布局、内容元素和样式，贯通 Agent 生成、网页预览、在线编辑与 PPT 导出；设计多套版式模板供 Agent 选用和填充，并按文本长度调整字号。导出时把页面元素与样式映射为 PPT 对象，保留在线修改后的内容和版式。</p>
+
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="site">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">C4</span><span data-en="Tencent IEG">腾讯 IEG</span></p>
+            <h3 class="step-title" data-en="AI websites: generate and publish">AI 网站生成与发布</h3>
+            <p class="step-text" data-en="Built the module and its platform integration. A prebuilt site project and templates let the Agent generate pages without downloading a base project for every task. One-click style cloning uses a vision model to extract a reference page’s layout and style, then generates a similar page in the prebuilt project. Integrated the platform’s public deployment so results can be published as live websites.">负责模块开发与平台集成。预置网站工程和多套模板供 Agent 生成页面，省去每个任务下载基础工程的步骤；实现一键风格复刻，用视觉模型提取参考网页的布局与样式，在预置工程中生成风格相近的页面；接入平台的公网部署，生成结果可以直接发布为可访问的网站。</p>
+
+          </div>
+        </article>
+
+        <!-- 11–17 · Hangzhou, Taotian Group -->
+        <article class="beat beat-chapter" id="beat-hangzhou" aria-labelledby="c-taotian">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Hangzhou">杭州</span><span class="k-date">2026.09 — 2026.11</span></p>
+            <div class="beat-org"><img class="organization-logo" src="assets/taotian-logo.png" alt="" width="44" height="44"><h2 id="c-taotian" data-en="Taotian Group">淘天集团</h2></div>
+            <p class="beat-role" data-en="AI Application Development Intern · Alibaba">AI 应用研发实习生 · 阿里巴巴</p>
+            <p class="beat-lead" data-en="Developed the server side of Taobao’s main search, covering how results are displayed and how channel benefits are integrated. On the team’s Agent Teams platform, also applied the business rules, code knowledge, and delivery experience from real requirements to a main-search development Agent, which carries work from a requirement ticket to staging tests.">负责淘宝主搜服务端开发，涉及搜索结果展示与渠道权益接入。同时依托团队的 Agent Teams 平台，把真实需求中的业务规则、代码知识和交付经验用于主搜研发 Agent，推进从需求工单到预发测试的研发流程。</p>
+            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>Java</li><li>Spring Boot</li><li>MyBatis</li><li>HSF / RPC</li><li>MySQL</li></ul>
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="car">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">A1</span><span data-en="Taobao main search">淘宝主搜服务端</span></p>
+            <h3 class="step-title" data-en="Car profiles in search">车型档案</h3>
+            <p class="step-text" data-en="Brought recommended profile data and predicted car models into the main search pipeline, added handling for both kinds of profile, and changed the results page so it can show the recommended profile and the one matching the predicted car.">在主搜链路中接入推荐档案数据和用户车型预测结果，新增两类档案的处理逻辑，并调整搜索结果页的展示逻辑，使结果页能呈现推荐档案，以及与预测车型对应的档案。</p>
+
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="ads">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">A2</span><span data-en="Taobao main search">淘宝主搜服务端</span></p>
+            <h3 class="step-title" data-en="Better details for low-sales ads">低销量广告商品的展示补全</h3>
+            <p class="step-text" data-en="Filled in display details for ads in main search on the server side. When an item has few recent sales, the rule-based version falls back in order to the shop’s total sales and then the item’s recent views; the model-driven version assembles fields by model strategy and uses default copy when data is missing. The rule-based version tested positive in an A/B experiment.">负责主搜广告的服务端展示补全。单品近期销量偏低时，规则版依次补充全店成交件数和单品近期浏览人数等更有参考价值的信息；算法优选版按模型策略组装展示字段，缺失时使用默认文案。规则版经 A/B 实验验证，结果正向。</p>
+
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="packet">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">A3</span><span data-en="Taobao main search">淘宝主搜服务端</span></p>
+            <h3 class="step-title" data-en="Double 11 red packets for an off-site channel">站外渠道的双十一红包</h3>
+            <p class="step-text" data-en="Built the main-search side of the integration, connecting the red-packet benefits engine to the search pipeline so that users who arrive at Taobao from an off-site channel receive red packets. After experiments with traffic layering and bucketing came back positive, it was released to the whole channel.">负责主搜侧开发，把红包权益引擎接入主搜链路，为从站外渠道跳转进入淘宝的用户发放红包。基于流量分层和分桶开展实验，结果正向后在该渠道全量发布。</p>
+
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="flow">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">B1</span><span data-en="Main-search dev Agent">主搜研发 Agent</span></p>
+            <h3 class="step-title" data-en="Ticket-driven task flow">工单驱动的任务流转</h3>
+            <p class="step-text" data-en="Owned the runtime and task flow of the main-search Agent on the platform. Each requirement ticket enters a state machine covering clarification, plan approval, code delivery, staging deployment, and testing. Plans, evidence, and code changes are linked to the same ticket, and work moves to testing only after the staging build is confirmed to contain the approved commits. A changed requirement sends the plan back for approval; after an interruption, accepted outputs are reused.">负责平台中主搜 Agent 的运行环境与任务流转。以需求工单为入口，用状态机管理需求澄清、方案确认、代码交付、预发部署和测试；方案、取证材料和代码变更关联到同一张工单，核对预发版本包含已确认的提交后才转入测试。需求变更时重新确认方案，中断后复用已验收的产物。</p>
+
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="evidence">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">B2</span><span data-en="Main-search dev Agent">主搜研发 Agent</span></p>
+            <h3 class="step-title" data-en="Knowledge base and evidence">知识库与方案取证</h3>
+            <p class="step-text" data-en="Helped maintain the main-search knowledge base of business documents and code knowledge, which the Agent retrieves per ticket. When planning, the Agent checks source code and live configuration for each switch’s scope, precedence, and traffic conditions before deciding whether to reuse configuration or change code. If the evidence is thin and the change could alter business behavior, it compiles its reasoning and open questions for the owner and delivers code only after approval.">参与维护主搜知识库，沉淀业务文档与代码知识，供 Agent 按工单检索。制定方案时，Agent 对照源码和线上配置，核对开关的生效范围、优先级和流量条件，再判断复用配置还是修改代码。证据不足且可能改变业务行为时，Agent 汇总依据和待确认项，交负责人确认后再交付代码。</p>
+
+          </div>
+        </article>
+        <article class="beat beat-step" data-scene="eval">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">B3</span><span data-en="Main-search dev Agent">主搜研发 Agent</span></p>
+            <h3 class="step-title" data-en="Golden set and regression evals">黄金评测集与回归评测</h3>
+            <p class="step-text" data-en="With the team, built a golden evaluation set from historical requirements: collecting tickets, code baselines, and code review links, and reconstructing the clarification points and technical plan from the changes that actually shipped. The set checks whether the Agent misses business constraints or picks the wrong implementation path, and outputs from newly finished tasks keep being added as samples.">与团队一起用历史需求构建黄金评测集，整理需求工单、代码基线和代码评审链接，结合实际代码变更回溯重建需求澄清要点与技术方案。评测集用来检查 Agent 是否遗漏业务约束或选错实现路径，新完成任务的实际产物会持续补充为样本。</p>
+
+          </div>
+        </article>
+
+        <!-- 18 · Shanghai, Meshy AI -->
+        <article class="beat beat-chapter" id="beat-shanghai" aria-labelledby="c-meshy">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin pin-now" aria-hidden="true"></span><span data-en="Shanghai">上海</span><span class="k-date" data-en="2026.12 — now">2026.12 — 至今</span></p>
+            <div class="beat-org"><img class="organization-logo is-full" src="assets/meshy-logo.png" alt="" width="44" height="44"><h2 id="c-meshy">Meshy AI</h2></div>
+            <p class="beat-role" data-en="Full-Stack Engineer">全栈工程师</p>
+            <p class="beat-lead" data-en="Joining Meshy AI in December 2026 as a full-stack engineer, based in Shanghai. More to come.">2026 年 12 月起加入 Meshy AI，担任全栈工程师，工作地点上海。具体内容待续。</p>
+            <p class="tbd-tag" data-en="To be continued">未完待续</p>
+          </div>
+        </article>
+
+        <!-- 19–23 · Projects -->
+        <article class="beat beat-chapter" id="projects" data-scene="ls" aria-labelledby="c-projects">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Outside work">工作之外</span></p>
+            <h2 id="c-projects" class="beat-title-lg" data-en="Projects">个人项目</h2>
+            <p class="beat-lead" data-en="A long-running Agent runtime, a Coding Agent with skills and memory, an e-commerce support console, and codebase Q&A.">长时 Agent 运行时、具备技能沉淀与长期记忆的 Coding Agent、电商售后工作台，以及代码库问答。</p>
+          </div>
+        </article>
+        <article class="beat beat-step beat-project" data-scene="warren">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">P1</span><span data-en="Projects">个人项目</span></p>
+            <h3 class="step-title">Warren</h3>
+            <p class="step-intro" data-en="A local Agent runtime for long tasks">面向长任务的本地 Agent 运行时</p>
+            <p class="step-text" data-en="A macOS-resident runtime that keeps tasks such as code changes, research, and file work running in the background and resumes them where they stopped. Model responses, tool calls, and approvals go into an append-only SQLite event log; after the daemon restarts, replaying the log rebuilds each task’s state. External actions such as pushing a branch or opening a PR are marked as unknown if interrupted, and the Agent checks the remote state before deciding whether to retry. Commands run in a macOS Seatbelt sandbox with networking off, and actions that need credentials go through the daemon.">常驻 macOS 的 Agent 运行时，让代码修改、调研和文件处理等任务在后台持续运行，并能从中断处恢复。模型响应、工具调用和审批结果写入 SQLite 追加式事件日志，守护进程重启后重放日志重建任务状态。推送分支、创建 PR 等外部操作中断后标记为结果未知，由 Agent 先核对远端状态再决定是否重试。命令在 macOS Seatbelt 沙箱中运行，默认断网，需要凭证的操作由守护进程代为执行。</p>
+            <dl class="step-stats">
+              <div><dt data-en="random kill -9 runs; every task finished, each push ran once">次随机强杀，任务均完成，推送只执行一次</dt><dd>519</dd></div>
               <div><dt data-en="SWE-bench Verified sample solved">SWE-bench Verified 抽样解决</dt><dd>23 / 28</dd></div>
-              <div><dt data-en="median cost per task">每题成本中位数</dt><dd>$0.16</dd></div>
+              <div><dt data-en="median model cost per task">单题模型费用中位数</dt><dd>$0.16</dd></div>
             </dl>
-            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>TypeScript</li><li>Bun</li><li>SQLite</li><li>React</li><li>Tauri</li></ul>
+            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>TypeScript</li><li>Bun</li><li>SQLite</li><li>Tauri</li></ul>
             <a class="text-link" href="https://github.com/Nguxw/Warren"><span data-en="View Warren source">查看 Warren 源码</span><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+
           </div>
         </article>
-
-        <article class="project reveal" data-spotlight>
-          <figure class="project-visual">
-            <figcaption><span class="project-no" aria-hidden="true">P/02</span><span data-en="Self-improvement loop">自进化循环</span></figcaption>
-            <div class="viz viz-loop">
-              <svg viewBox="0 0 200 170" aria-hidden="true">
-                <circle class="ring" cx="100" cy="85" r="58"/>
-                <g class="orbit"><circle cx="100" cy="27" r="3.5"/></g>
-                <g class="node"><rect x="77" y="17" width="46" height="20" rx="10"/><text x="100" y="30.5" data-en="Session">会话</text></g>
-                <g class="node"><rect x="135" y="75" width="46" height="20" rx="10"/><text x="158" y="88.5" data-en="Review">复盘</text></g>
-                <g class="node node-hot"><rect x="77" y="133" width="46" height="20" rx="10"/><text x="100" y="146.5" data-en="Distill">沉淀</text></g>
-                <g class="node"><rect x="19" y="75" width="46" height="20" rx="10"/><text x="42" y="88.5" data-en="Load">加载</text></g>
-                <text class="loop-core" x="100" y="82" data-en="experience">经验</text>
-                <text class="loop-core" x="100" y="97">→ skill</text>
-              </svg>
-              <div class="skill-panel">
-                <p class="skill-head">skills/</p>
-                <ul role="list">
-                  <li class="skill-fresh"><span>run-tests</span><em>v3</em></li>
-                  <li><span>db-migrate</span><em>v2</em></li>
-                  <li><span>release-notes</span><em>v1</em></li>
-                </ul>
-                <p class="skill-head">memory/</p>
-                <ul role="list">
-                  <li><span data-en="pref: reply in Chinese">偏好：用中文回复</span></li>
-                  <li><span data-en="fix: pnpm, not npm">纠正：用 pnpm</span></li>
-                </ul>
-              </div>
-            </div>
-          </figure>
-          <div class="project-copy">
-            <h3>Mini-Hermes</h3>
-            <p class="project-intro" data-en="A lightweight local Agent workspace for running and tracking development tasks from the web or CLI.">面向本地项目研发的轻量 Agent 工作台，支持通过 Web 或 CLI 发起和跟踪任务。</p>
-            <p class="project-detail" data-en="The runtime supports multi-turn tool use, and a background agent reviews sessions to update reusable Skills. The runtime restricts access to sensitive paths, requires confirmation for risky commands, and can run tools in Docker without network access. Benchmark cases cover tool use, memory recall, and safety checks.">运行时支持多轮工具调用，后台 Agent 通过会话复盘更新可复用的 Skills。工具执行限制敏感路径访问，高风险命令需用户确认，并支持 Docker 无网络隔离。基准用例覆盖工具调用、记忆召回和安全拦截。</p>
-            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>Python</li><li>FastAPI</li><li>SQLite FTS5</li><li>Docker</li></ul>
+        <article class="beat beat-step beat-project" data-scene="hermes">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">P2</span><span data-en="Projects">个人项目</span></p>
+            <h3 class="step-title">Mini-Hermes</h3>
+            <p class="step-intro" data-en="A Coding Agent that keeps skills and long-term memory">具备技能沉淀与长期记忆的 Coding Agent</p>
+            <p class="step-text" data-en="A Coding Agent for local development, with web and CLI front ends sharing one execution core. After a complex task, a background agent extracts reusable steps from the conversation and tool results, then updates or creates a Skill that later tasks load on demand. Preferences, corrections, and project conventions persist as Markdown memory, and past sessions are indexed with SQLite FTS5. Risky commands need approval, and terminal commands can run in a Docker container with networking off.">面向本地研发任务的 Coding Agent，Web 与 CLI 共用同一个执行核心。复杂任务完成后，后台 Agent 基于对话和工具结果提取可复用步骤，更新或新建 Skill，供后续任务按需加载；用户偏好、纠正和项目约定持久化为 Markdown 记忆，历史会话通过 SQLite FTS5 建立全文索引。高风险命令需要审批，终端命令可以在默认断网的 Docker 容器中执行。</p>
+            <dl class="step-stats">
+              <div><dt data-en="benchmark cases">条基准用例</dt><dd>100</dd></div>
+              <div><dt data-en="expected Skill recommended in 20 end-to-end cases">20 个端到端用例中预期 Skill 命中</dt><dd>100%</dd></div>
+            </dl>
+            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>Python</li><li>FastAPI</li><li>Vue 3</li><li>SQLite FTS5</li><li>Docker</li></ul>
             <a class="text-link" href="https://github.com/Nguxw/Mini_Hermes"><span data-en="View Mini-Hermes source">查看 Mini-Hermes 源码</span><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+
           </div>
         </article>
-
-        <article class="project reveal" data-spotlight>
-          <figure class="project-visual">
-            <figcaption><span class="project-no" aria-hidden="true">P/03</span><span data-en="One after-sales case">一次售后办理</span></figcaption>
-            <div class="viz viz-case">
-              <p class="case-msg"><span class="case-who" data-en="Customer">用户</span><span data-en="Order 8124 hasn’t shipped. I’d like a refund.">订单 8124 还没发货，申请退款</span></p>
-              <ol class="case-plan" role="list">
-                <li data-state="done"><span data-en="Look up order">查询订单</span><em data-en="not shipped">未发货</em></li>
-                <li data-state="done"><span data-en="Check after-sales rules">核验售后规则</span><em data-en="eligible">可退款</em></li>
-                <li data-state="hold"><span data-en="Issue refund">发起退款</span><em data-en="awaiting approval">待人工确认</em></li>
-              </ol>
-              <p class="case-foot"><code>idem_key: refund-8124</code><span data-en="audit logged">已写入审计</span></p>
-            </div>
-          </figure>
-          <div class="project-copy">
-            <h3>SmartCS</h3>
-            <p class="project-intro" data-en="An AI operations console that turns e-commerce support requests into case workflows.">电商售后客服运营控制台，把用户诉求转成可跟踪的案件办理流程。</p>
-            <p class="project-detail" data-en="LangGraph coordinates case actions, and a separate tool executor checks permissions. Writes pause for human confirmation and resume with idempotency checks. CI regression tests cover knowledge citations, permission checks, and human handoff.">SmartCS 通过 LangGraph 编排案件办理，由独立工具执行层校验权限。写入操作挂起等待确认，恢复时通过幂等控制避免重复办理。CI 回归用例覆盖知识引用、权限拦截与人工转接。</p>
-            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>LangGraph</li><li>Qdrant</li><li>PostgreSQL</li><li>React</li></ul>
+        <article class="beat beat-step beat-project" data-scene="smartcs">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">P3</span><span data-en="Projects">个人项目</span></p>
+            <h3 class="step-title">SmartCS</h3>
+            <p class="step-intro" data-en="An AI support console for e-commerce after-sales">面向电商售后的 AI 客服工作台</p>
+            <p class="step-text" data-en="LangGraph orchestrates intent detection, case binding, policy retrieval, and tool execution, turning each request into a structured handling plan. A refund goes ahead only after the user confirms and the tool layer checks identity and permissions; idempotency keys per user and order make repeated requests reuse a successful result. Policy answers carry citations, and handoffs to staff reuse open tickets along with the steps already taken.">基于 LangGraph 编排意图识别、案件绑定、政策检索和工具执行，把用户诉求转为结构化的办理计划。退款在用户确认后由工具执行层校验身份与权限再办理，按用户和订单生成幂等键，重复请求复用已成功的结果。政策回复附带引用，转人工时复用已有工单，并关联已执行的步骤。</p>
+            <dl class="step-stats">
+              <div><dt data-en="deterministic regression cases gating CI">条确定性回归用例，接入 CI 门禁</dt><dd>51</dd></div>
+            </dl>
+            <ul class="tech-list" role="list" aria-label="技术栈" data-en-label="Technologies"><li>LangGraph</li><li>FastAPI</li><li>Qdrant</li><li>React</li></ul>
             <a class="text-link" href="https://github.com/Nguxw/Smart_CS"><span data-en="View SmartCS source">查看 SmartCS 源码</span><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+
           </div>
         </article>
-
-        <article class="project project-wide project-flip reveal" data-spotlight>
-          <figure class="project-visual">
-            <figcaption><span class="project-no" aria-hidden="true">P/04</span><span data-en="Code graph Q&amp;A">代码图谱问答</span></figcaption>
-            <div class="viz viz-graph">
-              <p class="graph-q"><b>Q</b><span data-en="How is the index built?">索引是怎么构建的？</span></p>
-              <svg viewBox="0 0 420 200" aria-hidden="true">
-                <g class="edges"><line x1="60" y1="40" x2="150" y2="95"/><line x1="150" y1="95" x2="55" y2="165"/><line x1="150" y1="95" x2="215" y2="170"/><line x1="255" y1="55" x2="390" y2="70"/><line x1="390" y1="70" x2="310" y2="125"/><line x1="310" y1="125" x2="215" y2="170"/><line x1="55" y1="165" x2="215" y2="170"/></g>
-                <g class="edges-hot"><line x1="60" y1="40" x2="150" y2="95"/><line x1="150" y1="95" x2="255" y2="55"/><line x1="255" y1="55" x2="310" y2="125"/></g>
-                <circle class="target-pulse" cx="310" cy="125" r="7"/>
-                <g class="nodes"><g class="hot"><circle cx="60" cy="40" r="6"/><text x="60" y="26" text-anchor="middle">answer()</text></g><g class="hot"><circle cx="150" cy="95" r="6"/><text x="150" y="117" text-anchor="middle">retrieve()</text></g><g><circle cx="55" cy="165" r="5"/><text x="55" y="187" text-anchor="middle">WikiPage</text></g><g class="hot"><circle cx="255" cy="55" r="6"/><text x="255" y="39" text-anchor="middle">CodeGraph</text></g><g><circle cx="215" cy="170" r="5"/><text x="215" y="192" text-anchor="middle">Symbol</text></g><g><circle cx="390" cy="70" r="5"/><text x="390" y="54" text-anchor="middle">Parser</text></g><g class="hot target"><circle cx="310" cy="125" r="7"/><text x="323" y="129" text-anchor="start">build_index()</text></g></g>
-                <path class="cite-lead" d="M313 133 330 158"/>
-                <g class="cite"><rect x="300" y="158" width="112" height="22" rx="4"/><text x="310" y="173" text-anchor="start">↳ indexer.py:42</text></g>
-              </svg>
-            </div>
-          </figure>
-          <div class="project-copy">
-            <h3>RepoMind</h3>
-            <p class="project-intro" data-en="RepoWiki turns public GitHub repositories into browsable code documentation.">RepoWiki 将公开 GitHub 仓库整理成可浏览的代码文档。</p>
-            <p class="project-detail" data-en="RepoMind extracts classes and functions from the source and builds a repository knowledge graph. The wiki links architecture and module pages to source files. Q&A retrieves wiki pages, graph evidence, and code snippets so readers can check answers against the implementation.">RepoMind 从源码中提取类和函数等符号，构建仓库知识图谱。Wiki 的架构与模块页面附有源码引用，问答结合 Wiki、图谱和代码片段检索，方便读者回到具体实现核对。</p>
+        <article class="beat beat-step beat-project" data-scene="repomind">
+          <div class="beat-card">
+            <p class="beat-kicker"><span class="step-no">P4</span><span data-en="Projects">个人项目</span></p>
+            <h3 class="step-title">RepoMind</h3>
+            <p class="step-intro" data-en="Browsable docs and Q&A for public GitHub repositories">把公开 GitHub 仓库整理成可浏览的代码文档</p>
+            <p class="step-text" data-en="RepoMind extracts classes, functions, and other symbols from the source and builds a repository knowledge graph. Architecture and module pages in the wiki cite source files, and Q&A retrieves wiki pages, graph evidence, and code snippets so readers can check answers against the implementation.">从源码中提取类和函数等符号，构建仓库知识图谱。Wiki 的架构与模块页面附有源码引用，问答结合 Wiki、图谱和代码片段检索，方便读者回到具体实现核对。</p>
             <a class="text-link" href="https://github.com/Nguxw/RepoMind"><span data-en="View RepoMind source">查看 RepoMind 源码</span><svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+
           </div>
         </article>
       </div>
     </section>
 
-    <section class="wrap section" id="stack" aria-labelledby="stack-title">
+    <!-- Notes -->
+    <section class="wrap section notes-section" id="notes" aria-labelledby="notes-title">
       <header class="section-head reveal">
-        <span class="section-index" aria-hidden="true">03</span>
-        <h2 id="stack-title" data-en="Technical skills">技术能力</h2>
-        <p data-en="What I use to build and verify agents">构建与验证 Agent 所用的技术</p>
-      </header>
-      <dl class="skills">
-        <div class="reveal">
-          <dt data-en="Backend & Agent runtime">后端与 Agent 运行时</dt>
-          <dd data-en="Java backend services with Spring Boot, MyBatis, and HSF; Agent runtimes in TypeScript (Bun, Node.js) and Python; FastAPI, SSE, and LangGraph tool orchestration">Java 服务端（Spring Boot、MyBatis、HSF），TypeScript（Bun、Node.js）与 Python Agent 运行时，FastAPI、SSE 和 LangGraph 工具编排</dd>
-        </div>
-        <div class="reveal">
-          <dt data-en="Storage, caching & retrieval">存储、缓存与检索</dt>
-          <dd data-en="MySQL and PostgreSQL for business data, Redis for runtime state and locks, SQLite FTS5 for full-text search, and Qdrant for RAG">MySQL 与 PostgreSQL 业务数据、Redis 运行状态与分布式锁、SQLite FTS5 全文检索和 Qdrant 向量检索（RAG）</dd>
-        </div>
-        <div class="reveal">
-          <dt data-en="Reliability & evaluation">可靠性与评测</dt>
-          <dd data-en="CAS for idempotency, distributed locks, log-based crash recovery, tool permissions, macOS Seatbelt, Docker, and Playwright browser sandboxes, execution traces, and evaluation benchmarks">CAS 幂等控制、分布式锁、基于事件日志的崩溃恢复、工具权限、macOS Seatbelt / Docker / Playwright 浏览器沙箱、执行记录和评测基准</dd>
-        </div>
-        <div class="reveal">
-          <dt data-en="Frontend & delivery">前端与交付</dt>
-          <dd data-en="React, Vue, Tauri desktop apps, Docker, CI regression tests, and staging automation">React、Vue、Tauri 桌面端、Docker、CI 回归测试和预发自动化</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="wrap section" id="education" aria-labelledby="education-title">
-      <header class="section-head reveal">
-        <span class="section-index" aria-hidden="true">04</span>
-        <h2 id="education-title" data-en="Education">教育背景</h2>
-        <p data-en="Software engineering, B.S. to M.S.">软件工程，本科到硕士</p>
-      </header>
-      <div class="education-list">
-        <article class="reveal">
-          <p class="date"><time datetime="2025-09">2025.09</time> — <time datetime="2028-06">2028.06</time><span class="expected" data-en=" (expected)">（预计）</span></p>
-          <!-- Official emblem (https://www.seu.edu.cn/p47323c47313/list.psp). -->
-          <img class="organization-logo" src="assets/seu-emblem.png" alt="" width="44" height="44">
-          <div>
-            <h3 data-en="Southeast University">东南大学</h3>
-            <p data-en="M.S. in Software Engineering">软件工程 · 硕士</p>
-          </div>
-        </article>
-        <article class="reveal">
-          <p class="date"><time datetime="2021-09">2021.09</time> — <time datetime="2025-07">2025.07</time></p>
-          <!-- Official emblem (https://www.nuist.edu.cn/xxgk/xybs.htm). -->
-          <img class="organization-logo" src="assets/nuist-emblem.png" alt="" width="44" height="44">
-          <div>
-            <h3 data-en="Nanjing University of Information Science & Technology">南京信息工程大学</h3>
-            <p data-en="Bachelor’s degree in Software Engineering · GPA 4.0 / 5.0 · Rank 1 / 80">软件工程 · 本科 · GPA 4.0 / 5.0 · 专业排名 1 / 80</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap section" id="notes" aria-labelledby="notes-title">
-      <header class="section-head reveal">
-        <span class="section-index" aria-hidden="true">05</span>
+        <p class="section-kicker"><span class="pin" aria-hidden="true"></span><span data-en="Tech observations, engineering practice, reading notes">技术观察、工程实践与阅读思考</span></p>
         <h2 id="notes-title" data-en="Notes">技术随笔</h2>
-        <p data-en="Tech observations, engineering practice, and reading notes">技术观察、工程实践与阅读思考</p>
       </header>
       <div class="notes-feed reveal">
         <ol class="note-list" id="notes-latest" role="list">
@@ -445,14 +904,37 @@
       </div>
     </section>
 
-    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
+    <!-- Skills and contact -->
+    <section class="wrap section snapshot" id="stack" aria-labelledby="stack-title">
       <header class="section-head reveal">
-        <span class="section-index" aria-hidden="true">06</span>
-        <span class="section-label" data-en="Contact">联系</span>
+        <p class="section-kicker"><span class="pin" aria-hidden="true"></span><span data-en="What the route adds up to">沿途积累下来的</span></p>
+        <h2 id="stack-title" data-en="Technical skills">技术能力</h2>
       </header>
+      <dl class="skills">
+        <div class="reveal">
+          <dt data-en="Backend & Agent runtime">后端与 Agent 运行时</dt>
+          <dd data-en="Java backend services with Spring Boot, MyBatis, and HSF; Agent runtimes in TypeScript (Bun, Node.js) and Python; FastAPI, SSE, and LangGraph tool orchestration">Java 服务端（Spring Boot、MyBatis、HSF），TypeScript（Bun、Node.js）与 Python Agent 运行时，FastAPI、SSE 和 LangGraph 工具编排</dd>
+        </div>
+        <div class="reveal">
+          <dt data-en="Storage, caching & retrieval">存储、缓存与检索</dt>
+          <dd data-en="MySQL and PostgreSQL for business data, Redis for runtime state and locks, SQLite FTS5 for full-text search, and Qdrant for RAG">MySQL 与 PostgreSQL 业务数据、Redis 运行状态与分布式锁、SQLite FTS5 全文检索和 Qdrant 向量检索（RAG）</dd>
+        </div>
+        <div class="reveal">
+          <dt data-en="Reliability & evaluation">可靠性与评测</dt>
+          <dd data-en="CAS for idempotency, distributed locks, log-based crash recovery, tool permissions, macOS Seatbelt, Docker, and Playwright browser sandboxes, golden sets, and regression evals">CAS 幂等控制、分布式锁、基于事件日志的崩溃恢复、工具权限、macOS Seatbelt / Docker / Playwright 浏览器沙箱、黄金评测集与回归评测</dd>
+        </div>
+        <div class="reveal">
+          <dt data-en="Frontend & delivery">前端与交付</dt>
+          <dd data-en="React, Vue, Tauri desktop apps, Docker, CI regression gates, and staging automation; Claude Code and Codex in daily development">React、Vue、Tauri 桌面端、Docker、CI 回归门禁和预发自动化；日常用 Claude Code 与 Codex 验证方案、推进开发</dd>
+        </div>
+      </dl>
+      <p class="offline reveal"><span class="offline-key">offline</span><span data-en="Outside work: cycling, hiking, and mountaineering.">工作之外，喜欢骑行、徒步和登山。</span></p>
+    </section>
+
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-body reveal">
         <h2 id="contact-title" data-en="Let’s talk.">一起聊聊。</h2>
-        <p data-en="I’d be happy to talk about AI applications and Agent engineering.">欢迎交流 AI 应用开发与 Agent 工程。</p>
+        <p data-en="Open to conversations about AI applications and Agent engineering.">欢迎交流 AI 应用开发与 Agent 工程。</p>
         <a class="contact-email" href="mailto:xianwei.guo@foxmail.com">
           <span>xianwei.guo@foxmail.com</span>
           <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg>
@@ -465,8 +947,8 @@
   </main>
 
   <footer class="wrap footer" data-requires-key hidden>
-    <span><span lang="en">Xianwei Guo</span> · <span data-en="Updated November 2026">更新于 2026 年 11 月</span></span>
-    <span class="footer-clock"><span data-en="Hangzhou">杭州</span> <time id="clock">--:--</time> <span aria-hidden="true">UTC+8</span></span>
+    <span><span lang="en">Xianwei Guo</span> · <span data-en="Updated December 2026">更新于 2026 年 12 月</span></span>
+    <span class="footer-clock"><span data-en="Shanghai">上海</span> <time id="clock">--:--</time> <span aria-hidden="true">UTC+8</span></span>
     <a class="text-link" href="#top"><span data-en="Back to top">返回顶部</span><svg class="icon up-icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
   </footer>
 </body>
