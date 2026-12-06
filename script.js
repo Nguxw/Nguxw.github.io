@@ -653,12 +653,59 @@ function startPage() {
     resizeTimer = setTimeout(() => story.relayout(), 120);
   });
 
+  // Note titles read "Title: subtitle"; on the cards the subtitle sits on its own line.
+  // The language switch rewrites the title text, so this runs again after it.
+  const splitNoteTitles = () => {
+    for (const title of document.querySelectorAll("#notes-latest .note-title")) {
+      const match = title.textContent.match(/^(.+?)\s*[：:]\s*(.+)$/);
+      if (!match) continue;
+      const main = document.createElement("span");
+      main.className = "note-title-main";
+      main.textContent = match[1];
+      const sub = document.createElement("span");
+      sub.className = "note-title-sub";
+      sub.textContent = match[2];
+      title.replaceChildren(main, sub);
+    }
+  };
+  splitNoteTitles();
+
   siteLanguage.onChange(() => {
+    splitNoteTitles();
     document.querySelectorAll("[data-type-zh]").forEach((element) => {
       clearTimeout(typers.get(element));
       element.textContent = typedText(element);
     });
     storyMap.relabel();
+  });
+
+  // Copy the address, with a short confirmation; falls back to a hidden field where the Clipboard API is missing.
+  const copyButton = document.querySelector("#copy-email");
+  const copyLabel = copyButton.querySelector(".copy-label");
+  let copyTimer = 0;
+  copyButton.addEventListener("click", async () => {
+    const address = copyButton.dataset.email;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(address);
+      copied = true;
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = address;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;opacity:0";
+      document.body.append(field);
+      field.select();
+      copied = document.execCommand("copy");
+      field.remove();
+    }
+    copyButton.classList.toggle("is-done", copied);
+    copyLabel.textContent = copied ? (english() ? "Copied" : "已复制") : address;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyButton.classList.remove("is-done");
+      copyLabel.textContent = english() ? copyLabel.dataset.en : "复制邮箱";
+    }, 1800);
   });
 
   const clock = document.querySelector("#clock");

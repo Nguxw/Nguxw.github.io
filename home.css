@@ -304,7 +304,7 @@ body[data-page="home"] .site-header { background: #0b0a09b8; }
 .stage-note {
   position: absolute;
   z-index: 4;
-  inset: auto clamp(1rem, 3vw, 2rem) 1.2rem auto;
+  inset: calc(var(--header-height) + .9rem) clamp(1rem, 3vw, 2rem) auto auto;
   color: var(--dim);
   font: 500 .68rem/1.4 var(--mono);
   letter-spacing: .04em;
@@ -1184,47 +1184,98 @@ body[data-page="home"] .site-header { background: #0b0a09b8; }
 .dev-term .window { --window-w: min(46vw, 46rem, calc(var(--dev-h) * 1.5)); }
 
 /* Skills and contact */
-.skills {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--line);
-  counter-reset: skill;
+.stack-list { margin: 0; border-block-start: 1px solid var(--line-strong); }
+.stack-list > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; gap: .5rem 1.5rem; padding-block: .95rem; border-block-end: 1px solid var(--line); }
+.stack-list dt { color: var(--muted); font: 500 .8rem/1.6 var(--mono); }
+:lang(zh-CN) .stack-list dt { font-family: var(--body); letter-spacing: .02em; }
+.stack-list .tech-list { margin: 0; }
+.stack-list .tech-list li { color: var(--text); font-size: .8rem; }
+/* Notes on the homepage: the latest three as cards. The rows keep the list markup the notes build writes. */
+.section-head-row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.section-head-row .notes-all { margin: 0 0 .5rem; font-size: .88rem; }
+#notes-latest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.2rem); border: 0; }
+#notes-latest .note-row { border: 0; }
+#notes-latest .note-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  block-size: 100%;
+  padding: 1.4rem 1.4rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: radial-gradient(26rem 12rem at 0% 0%, #d9a85b14, transparent 70%), #100e0b;
+  transition: border-color .3s, transform .4s var(--ease), background-color .3s;
 }
-.skills > div { position: relative; padding: clamp(1.1rem, 2.4vw, 1.6rem); background: var(--bg); transition: background-color .3s; }
-.skills > div:hover { background: var(--bg-raise); }
-.skills dt { display: grid; gap: 2.4rem; font: 600 1.12rem/1.3 var(--display); letter-spacing: -.01em; }
-.skills dt::before { counter-increment: skill; content: "S—0" counter(skill); color: var(--accent); font: 500 .72rem/1 var(--mono); letter-spacing: .08em; }
-.skills dd { margin-block-start: .6rem; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
-.offline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-block-start: 1.2rem; color: var(--muted); }
-.offline-key { color: var(--dim); font: 500 .74rem/1 var(--mono); }
-.offline-key::before { content: "● "; color: var(--ok); }
+#notes-latest .note-link::before { display: none; }
+#notes-latest .note-link:hover, #notes-latest .note-link:focus-visible { border-color: #d9a85b99; transform: translateY(-3px); }
+#notes-latest .note-link:focus-visible { outline-offset: 3px; }
+#notes-latest .date { color: var(--accent); font-size: .74rem; }
+#notes-latest .note-main { gap: .65rem; }
+#notes-latest .note-title { display: grid; gap: .3rem; text-wrap: pretty; }
+.note-title-main { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.35; }
+.note-title-sub { color: var(--muted); font-size: .92rem; font-weight: 500; line-height: 1.5; }
+.note-title-sub::first-letter { text-transform: uppercase; }
+#notes-latest .note-link:hover .note-title-main { color: var(--accent); }
+#notes-latest .note-link:hover .note-title { color: inherit; }
+#notes-latest .note-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: .88rem;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+#notes-latest .note-side { justify-content: flex-start; margin-block-start: auto; padding-block-start: .4rem; }
+#notes-latest .note-arrow { position: absolute; inset: 1.35rem 1.35rem auto auto; rotate: -45deg; }
+#notes-latest .note-link:hover .note-arrow { transform: translate(3px, 0); }
 
-.contact { padding-block: clamp(4rem, 8vw, 6rem) clamp(3rem, 6vw, 5rem); }
-.contact-body { display: grid; justify-items: start; }
-.contact h2 { font-size: clamp(3.6rem, 12vw, 11rem); font-weight: 700; line-height: .95; letter-spacing: -.06em; }
-.contact-body > p { margin-block-start: 1.4rem; color: var(--muted); font-size: 1.05rem; }
+/* Contact: one panel, the address on the left and a short card on the right. */
+.contact { padding-block: clamp(5rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); }
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.8rem, 5vw, 4rem);
+  padding: clamp(1.6rem, 4vw, 3rem);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background:
+    radial-gradient(42rem 24rem at 0% 0%, #d9a85b24, transparent 65%),
+    radial-gradient(#f3e7d00f 1px, transparent 1.2px) 0 0 / 22px 22px,
+    #100e0b;
+}
+.contact-main { display: grid; align-content: center; justify-items: start; min-inline-size: 0; }
+.contact-lead { color: var(--muted); font-size: 1.02rem; }
 .contact-email {
   display: inline-flex;
   align-items: center;
-  gap: .3em;
+  gap: .35em;
   max-inline-size: 100%;
-  margin-block-start: clamp(1.6rem, 4vw, 2.6rem);
-  font: 500 clamp(1.35rem, 4.6vw, 3.6rem)/1.15 var(--display);
-  letter-spacing: -.03em;
+  margin-block-start: .8rem;
+  font: 500 clamp(1.45rem, 3vw, 2.4rem)/1.2 var(--display);
+  letter-spacing: -.02em;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.contact-email span { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat, linear-gradient(var(--line-strong), var(--line-strong)) 0 100% / 100% 2px no-repeat; transition: background-size .6s var(--ease), color .3s; }
-.contact-email:hover span { color: var(--accent); background-size: 100% 2px, 100% 2px; }
-.contact-email .icon { inline-size: .7em; block-size: .7em; color: var(--accent); stroke-width: 2; }
-.contact-email:hover .icon { transform: translate(4px, -4px) rotate(45deg); }
-.contact-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1.8rem; }
-.contact-links a { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; padding: .4rem 1rem; border: 1px solid var(--line-strong); border-radius: 99px; font: 500 .82rem/1 var(--mono); text-decoration: none; transition: color .25s, background-color .25s, border-color .25s; }
-.contact-links a:hover { color: var(--bg); background: var(--text); border-color: var(--text); }
+.contact-email span { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat, linear-gradient(var(--line-strong), var(--line-strong)) 0 100% / 100% 1px no-repeat; transition: background-size .6s var(--ease), color .3s; }
+.contact-email:hover span { color: var(--accent); background-size: 100% 2px, 100% 1px; }
+.contact-email .icon { inline-size: .62em; block-size: .62em; color: var(--accent); stroke-width: 2; }
+.contact-email:hover .icon { transform: translate(3px, -3px); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block-start: 1.6rem; }
+.contact-actions .button { font-size: .9rem; }
+button.button-ghost { background: transparent; color: var(--text); cursor: pointer; }
+.copy-email .icon-done { display: none; color: var(--ok); }
+.copy-email.is-done { border-color: #9fd8a866; }
+.copy-email.is-done .icon-copy { display: none; }
+.copy-email.is-done .icon-done { display: block; }
+.contact-card { display: grid; align-content: center; margin: 0; padding-inline-start: clamp(1.4rem, 4vw, 3rem); border-inline-start: 1px solid var(--line); }
+.contact-card div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); align-items: center; gap: 1rem; padding-block: .95rem; border-block-end: 1px dashed var(--line); }
+.contact-card div:last-child { border-block-end: 0; }
+.contact-card dt { color: var(--dim); font: 500 .76rem/1.5 var(--mono); }
+:lang(zh-CN) .contact-card dt { font-family: var(--body); letter-spacing: .02em; }
+.contact-card dd { display: flex; align-items: center; gap: .55rem; color: var(--text); }
+.contact-card .org-mark { inline-size: 1.4rem; block-size: 1.4rem; }
 
 
 /* ---------- Scene motion ---------- */
@@ -1610,11 +1661,14 @@ body[data-page="home"] .site-header { background: #0b0a09b8; }
   .brief-track li:last-child::before { display: none; }
   .brief-track li::after { inset: .35rem auto auto 0; }
   .brief-track time { position: static; order: -1; }
-  .skills { grid-template-columns: 1fr; }
-  .skills dt { gap: 1.2rem; }
-}
-@media (min-width: 49.01rem) and (max-width: 63rem) {
-  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stack-list > div { grid-template-columns: 1fr; }
+  .contact-panel { grid-template-columns: 1fr; }
+  #notes-latest { grid-template-columns: 1fr; }
+  .section-head-row { grid-template-columns: 1fr; }
+  .section-head-row .notes-all { justify-self: start; }
+  .contact-email { font-size: clamp(1.1rem, 5.4vw, 1.6rem); overflow-wrap: normal; white-space: nowrap; }
+  .contact-actions .button { flex: 1 1 auto; justify-content: center; }
+  .contact-card { padding: 1.2rem 0 0; border-inline-start: 0; border-block-start: 1px solid var(--line); }
 }
 
 @media print {
@@ -1623,8 +1677,8 @@ body[data-page="home"] .site-header { background: #0b0a09b8; }
   .beat-card, .beat-hero .beat-card { inline-size: 100%; opacity: 1 !important; }
   html.js .beat-hero .beat-card > * { visibility: visible !important; }
   .beat-hero h1 { font-size: 3rem; }
-  .section-head h2, .contact h2 { font-size: 1.6rem; }
-  .skills > div { break-inside: avoid; }
+  .section-head h2 { font-size: 1.6rem; }
+  .stack-list > div { break-inside: avoid; }
 }
 
 /* Opening: the outline draws first, then the route lights city by city. */
