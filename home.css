@@ -25,18 +25,9 @@ body[data-page="home"] .access-dialog::backdrop { background: radial-gradient(60
 body[data-page="home"] .site-header { background: #0b0a09b8; }
 
 .icon-fill { fill: currentColor; stroke: none; }
-.organization-logo {
-  flex: none;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  padding: .38rem;
-  border-radius: 8px;
-  background: #f4f3ef;
-  object-fit: contain;
-}
-.org-mark { flex: none; inline-size: 1.75rem; block-size: 1.75rem; padding: .16rem; border-radius: 6px; background: #f4f3ef; object-fit: contain; }
-/* Full app icons (Meshy AI) bring their own background and corners. */
-.organization-logo.is-full, .org-mark.is-full { padding: 0; border-radius: 22%; background: none; }
+/* Logos sit straight on the dark background; each image carries its own shape and colour. */
+.organization-logo { flex: none; inline-size: 2.75rem; block-size: 2.75rem; object-fit: contain; }
+.org-mark { flex: none; inline-size: 1.75rem; block-size: 1.75rem; object-fit: contain; }
 .meshy-mark { inline-size: 1.15rem; block-size: 1.15rem; border-radius: 22%; }
 .tech-list { display: flex; flex-wrap: wrap; gap: .35rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
 .tech-list li { padding: .2rem .55rem; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--muted); font: 500 .72rem/1.5 var(--mono); }
