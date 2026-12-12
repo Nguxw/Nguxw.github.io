@@ -13,12 +13,12 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const compactLayout = window.matchMedia("(max-width: 56rem)");
 const profileMetadata = {
   zh: {
-    title: "Xianwei Guo | AI 应用开发与 Agent 工程",
-    description: "Xianwei Guo，东南大学软件工程硕士在读，专注 AI 应用开发与 Agent 工程。"
+    title: "Whyne Guo | AI 应用开发与 Agent 工程",
+    description: "Whyne Guo，东南大学软件工程硕士在读，专注 AI 应用开发与 Agent 工程。"
   },
   en: {
-    title: "Xianwei Guo | AI Application & Agent Engineering",
-    description: "Xianwei Guo, a software engineering master’s student at Southeast University working on AI applications and Agent engineering."
+    title: "Whyne Guo | AI Application & Agent Engineering",
+    description: "Whyne Guo, a software engineering master’s student at Southeast University working on AI applications and Agent engineering."
   }
 };
 

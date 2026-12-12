@@ -153,7 +153,7 @@ ${MARKER}
     <nav class="wrap nav" aria-label="主导航" data-en-label="Main navigation">
       <a class="brand" href="../index.html">
         <img src="../assets/mark.svg" width="32" height="32" alt="">
-        <span lang="en">Xianwei Guo</span>
+        <span lang="en">Whyne Guo</span>
       </a>
       <div class="nav-links">
         <a href="../index.html#experience" data-en="Experience">经历</a>
@@ -172,7 +172,7 @@ ${indent(main, 4)}
   </main>
 
   <footer class="wrap footer">
-    <span><span lang="en">Xianwei Guo</span> · <span data-en="Notes">技术随笔</span></span>
+    <span><span lang="en">Whyne Guo</span> · <span data-en="Notes">技术随笔</span></span>
     <a class="text-link" href="../index.html"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg><span data-en="Back to home">返回主页</span></a>
     <a class="text-link" href="#top"><span data-en="Back to top">返回顶部</span><svg class="icon up-icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
   </footer>
@@ -193,9 +193,9 @@ ${tags.map((tag) => `  <button class="chip" type="button" data-tag="${escapeHtml
   const rows = notes.length ? notes.map((note) => noteRow(note, `${note.slug}.html`, "h2")).join("\n") : emptyRow;
 
   return page({
-    title: "技术随笔 | Xianwei Guo",
-    titleEn: "Notes | Xianwei Guo",
-    description: "Xianwei Guo 的技术随笔：技术观察、工程实践与阅读思考。",
+    title: "技术随笔 | Whyne Guo",
+    titleEn: "Notes | Whyne Guo",
+    description: "Whyne Guo 的技术随笔：技术观察、工程实践与阅读思考。",
     pageName: "notes",
     main: `<section class="wrap notes-hero" aria-labelledby="notes-title">
   <p class="hero-status">
@@ -251,8 +251,8 @@ ${rendered.toc.map((item) => `    <li><a href="#${item.id}">${escapeHtml(item.te
 
   // Rendered Markdown goes in after indenting the template: indentation inside <pre> would show.
   return page({
-    title: `${note.title} | Xianwei Guo`,
-    titleEn: `${english(note, "title")} | Xianwei Guo`,
+    title: `${note.title} | Whyne Guo`,
+    titleEn: `${english(note, "title")} | Whyne Guo`,
     description: note.summary ?? note.title,
     pageName: "note",
     progress: true,
