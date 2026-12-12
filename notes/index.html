@@ -49,7 +49,7 @@
     <section class="wrap notes-hero" aria-labelledby="notes-title">
       <p class="hero-status">
         <span class="pulse" aria-hidden="true"></span>
-        <span>6 <span data-en="notes · updated as I go">篇 · 持续更新</span></span>
+        <span>7 <span data-en="notes · updated as I go">篇 · 持续更新</span></span>
       </p>
       <h1 id="notes-title" lang="en">Field <em>notes</em><span class="dot">.</span></h1>
       <p class="notes-hero-lead" data-en="What I’ve been seeing and thinking about in tech: designs and papers I’ve read, lessons from projects I’ve built, and open questions worth writing down.">记录我在技术上的观察与思考：读过的设计和论文，做项目时的经验，以及一些还没想清楚、但值得写下来的问题。</p>
@@ -59,6 +59,7 @@
       <div class="chips" id="notes-filters" role="group" aria-label="按标签筛选" data-en-label="Filter by tag" hidden>
         <button class="chip" type="button" data-en="All" aria-pressed="true">全部</button>
         <button class="chip" type="button" data-tag="Agent" aria-pressed="false">Agent</button>
+        <button class="chip" type="button" data-tag="AI" aria-pressed="false">AI</button>
         <button class="chip" type="button" data-tag="Architecture" aria-pressed="false">Architecture</button>
         <button class="chip" type="button" data-tag="Code Review" aria-pressed="false">Code Review</button>
         <button class="chip" type="button" data-tag="Context Engineering" aria-pressed="false">Context Engineering</button>
@@ -67,9 +68,21 @@
         <button class="chip" type="button" data-tag="Harness" aria-pressed="false">Harness</button>
         <button class="chip" type="button" data-tag="Memory" aria-pressed="false">Memory</button>
         <button class="chip" type="button" data-tag="Product" aria-pressed="false">Product</button>
+        <button class="chip" type="button" data-tag="Productivity" aria-pressed="false">Productivity</button>
         <button class="chip" type="button" data-tag="Verification" aria-pressed="false">Verification</button>
       </div>
       <ol class="note-list" id="notes-all" role="list">
+        <li class="note-row" data-tags="AI|Productivity|Verification">
+          <a class="note-link" href="ai-ambition.html">
+            <time class="date" datetime="2026-12-12">2026.12.12</time>
+            <div class="note-main">
+              <h2 class="note-title" data-en="How to be more ambitious with AI">怎样更有野心地使用 AI</h2>
+              <p class="note-summary" data-en="AI might finish a quarterly review a few days early. Could it spot the problem a month sooner? Felix Rieseberg describes four kinds of ambition with AI. This note follows his example through speed, altitude, depth and range, drawing on studies of decision-making, cross-functional collaboration and goal setting to ask how to tell whether each change helped.">AI 能把季度汇报提前几天做完，能否提前一个月发现会上要讨论的问题？本文沿用 Felix Rieseberg 的季度业务回顾案例，结合决策、跨专业协作和目标设定的研究，讨论速度、高度、深度和广度这四个方向各自改变了什么，又该怎样检验结果。</p>
+            </div>
+            <div class="note-side"><ul class="note-tags" role="list"><li>AI</li><li>Productivity</li><li>Verification</li></ul></div>
+            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
+          </a>
+        </li>
         <li class="note-row" data-tags="Agent|Architecture|Event-Driven">
           <a class="note-link" href="event-driven-agents.html">
             <time class="date" datetime="2026-12-02">2026.12.02</time>

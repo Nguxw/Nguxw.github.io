@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="t d">
+  <title id="t">同一场季度业务回顾，四个方向的提问</title>
+  <desc id="d">以 Acme 公司的季度业务回顾为例。速度关注准备材料需要多久，高度关注能否提前发现问题，深度追查客户流失的原因，广度借用其他行业核查证据的方法。这四个方向可以分别尝试。</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ffffff0d"/>
+    </pattern>
+    <g id="row">
+      <rect width="560" height="91" rx="7" class="box"/>
+      <path d="M122 17V74" stroke="#ffffff26"/>
+    </g>
+  </defs>
+  <style>
+    text { font: 16px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #edece8; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 1px; fill: #ff804f; }
+    .b { font-size: 19px; font-weight: 600; }
+    .s { font-size: 15px; fill: #b1afa9; }
+    .label { font-size: 21px; font-weight: 600; }
+    .box { fill: #151517; stroke: #ffffff30; }
+    .ink { stroke: #8fe3b8; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { fill: none; stroke: #ff804f; stroke-width: 1.6; }
+    .pulse { stroke-dasharray: 5 9; animation: flow 2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -28; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="960" height="520" fill="#0e0e10"/>
+  <rect width="960" height="520" fill="url(#grid)"/>
+  <text x="32" y="42" class="mono">FIG.1</text>
+  <text x="90" y="42" class="b">同一场季度业务回顾，四个方向的提问</text>
+  <text x="928" y="42" text-anchor="end" class="s">依据 Felix Rieseberg 的例子整理</text>
+
+  <rect x="32" y="164" width="238" height="220" rx="9" class="box"/>
+  <g class="ink">
+    <path d="M104 214H198V274H104Z M99 214H203 M151 275V283 M135 292L151 283L167 292"/>
+    <path d="M116 237H145 M116 245H136 M116 253H131" stroke="#b1afa9"/>
+    <path d="M158 259V250 M169 259V239 M180 259V229" stroke-width="6" stroke-linecap="butt"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="151" y="330" class="label">准备季度汇报</text>
+    <text x="151" y="357" class="s">Acme 公司 · 原文假设</text>
+  </g>
+  <path class="wire" d="M270 274H319 M319 226V324"/>
+  <path class="wire pulse" d="M319 226V128Q319 116 331 116H368 M319 222H368 M319 327H368 M319 324V421Q319 433 331 433H368"/>
+  <g fill="#ff804f">
+    <circle cx="319" cy="274" r="4"/><circle cx="319" cy="222" r="3"/><circle cx="319" cy="327" r="3"/>
+  </g>
+
+  <g transform="translate(368 70)">
+    <use href="#row"/>
+    <text x="24" y="40" class="label">速度</text>
+    <text x="24" y="66" class="mono">Speed</text>
+    <text x="146" y="39" class="b">同一套材料，能提前多久备好？</text>
+    <text x="146" y="67" class="s">沿用上季模板，更新数字和图表。</text>
+  </g>
+  <g transform="translate(368 176)">
+    <use href="#row"/>
+    <text x="24" y="40" class="label">高度</text>
+    <text x="24" y="66" class="mono">Altitude</text>
+    <text x="146" y="39" class="b">哪些决定可以在季末以前做？</text>
+    <text x="146" y="67" class="s">用过去的记录检验，能否更早发现问题。</text>
+  </g>
+  <g transform="translate(368 282)">
+    <use href="#row"/>
+    <text x="24" y="40" class="label">深度</text>
+    <text x="24" y="66" class="mono">Depth</text>
+    <text x="146" y="39" class="b">客户流失真与新手引导有关吗？</text>
+    <text x="146" y="67" class="s">从原始记录重做分析，用新数据检验预测。</text>
+  </g>
+  <g transform="translate(368 388)">
+    <use href="#row"/>
+    <text x="24" y="40" class="label">广度</text>
+    <text x="24" y="66" class="mono">Range</text>
+    <text x="146" y="39" class="b">换一个行当，会怎样核查这份解释？</text>
+    <text x="146" y="67" class="s">借用记者的采访方法，查找相互矛盾的证词。</text>
+  </g>
+</svg>

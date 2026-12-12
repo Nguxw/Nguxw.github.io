@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
+  <title id="t">同一项品牌选择任务，提交更快，选对品牌的比例却更低</title>
+  <desc id="d">373 名 BCG 顾问参与品牌选择任务。无 AI 组平均用时 37.7 分钟，正确率 84.5%。GPT-4 组平均用时 30.9 分钟，正确率 70.6%。GPT-4 加使用指导组平均用时 26.2 分钟，正确率 60.0%。正确率取自 Dell’Acqua 等人 2026 年论文的图 5。用时按表 8 第（1）列的对照组均值 2,260 秒和两组分别少用的 407.329 秒、689.191 秒换算，保留一位小数。</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ffffff0d"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; font-size: 16px; fill: #edece8; }
+    .mono, .value, .tick { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    .s { font-size: 14px; fill: #b1afa9; }
+    .b { font-size: 17px; font-weight: 600; }
+    .value { font-size: 18px; font-weight: 600; text-anchor: end; }
+    .tick { font-size: 13px; fill: #b1afa9; text-anchor: middle; }
+    .base { fill: #b1afa9; }
+    .time { fill: #8fe3b8; }
+    .rate { fill: #ff804f; }
+    .axis { fill: none; stroke: #ffffff40; }
+    .guide { fill: none; stroke: #ffffff1c; stroke-dasharray: 3 4; }
+  </style>
+  <rect width="960" height="500" fill="#0e0e10"/>
+  <rect width="960" height="500" fill="url(#grid)"/>
+  <text x="32" y="41" class="mono" style="font-size:12px;fill:#ff5a1f" letter-spacing="1.5">FIG.2</text>
+  <text x="88" y="42" class="b">同一项品牌选择任务，提交更快，选对品牌的比例却更低</text>
+  <text x="928" y="42" text-anchor="end" class="s">BCG 顾问 · 共 373 人</text>
+
+  <rect x="32" y="68" width="896" height="324" rx="6" fill="#151517" stroke="#ffffff2e"/>
+  <text x="56" y="107" class="b">实验分组</text>
+  <text x="226" y="107" class="b">平均用时（分钟）</text>
+  <text x="590" y="107" class="b">正确率</text>
+  <path d="M56 126H904M570 90V370" stroke="#ffffff24"/>
+  <text x="56" y="171">无 AI</text>
+  <text x="56" y="247">GPT-4</text>
+  <text x="56" y="323">GPT-4 加使用指导</text>
+
+  <g id="minutes">
+    <path class="guide" d="M291 140V348M356 140V348M421 140V348M486 140V348"/>
+    <path class="axis" d="M226 140V348H486"/>
+    <rect x="226" y="153" width="245.05" height="24" rx="3" class="base"/>
+    <rect x="226" y="229" width="200.85" height="24" rx="3" class="time"/>
+    <rect x="226" y="305" width="170.3" height="24" rx="3" class="time"/>
+    <text x="548" y="171" class="value">37.7</text>
+    <text x="548" y="247" class="value time">30.9</text>
+    <text x="548" y="323" class="value time">26.2</text>
+    <text x="226" y="372" class="tick">0</text>
+    <text x="291" y="372" class="tick">10</text>
+    <text x="356" y="372" class="tick">20</text>
+    <text x="421" y="372" class="tick">30</text>
+    <text x="486" y="372" class="tick">40</text>
+  </g>
+
+  <g id="accuracy">
+    <path class="guide" d="M655 140V348M720 140V348M785 140V348M850 140V348"/>
+    <path class="axis" d="M590 140V348H850"/>
+    <rect x="590" y="153" width="219.7" height="24" rx="3" class="base"/>
+    <rect x="590" y="229" width="183.56" height="24" rx="3" class="rate"/>
+    <rect x="590" y="305" width="156" height="24" rx="3" class="rate"/>
+    <text x="908" y="171" class="value">84.5%</text>
+    <text x="908" y="247" class="value rate">70.6%</text>
+    <text x="908" y="323" class="value rate">60.0%</text>
+    <text x="590" y="372" class="tick">0%</text>
+    <text x="655" y="372" class="tick">25%</text>
+    <text x="720" y="372" class="tick">50%</text>
+    <text x="785" y="372" class="tick">75%</text>
+    <text x="850" y="372" class="tick">100%</text>
+  </g>
+
+  <text x="32" y="430">与无 AI 组相比，接受使用指导的 GPT-4 组平均<tspan class="time">少用 11.5 分钟</tspan>，正确率<tspan class="rate">低 24.5 个百分点</tspan>。</text>
+  <text x="32" y="468" class="s">来源　Dell’Acqua 等（2026），<tspan font-style="italic">Navigating the Jagged Technological Frontier</tspan>，图 5 与表 8 第（1）列。</text>
+</svg>

@@ -1,5 +1,14 @@
 [
   {
+    "slug": "ai-ambition",
+    "date": "2026-12-12",
+    "title": "怎样更有野心地使用 AI",
+    "title_en": "How to be more ambitious with AI",
+    "summary": "AI 能把季度汇报提前几天做完，能否提前一个月发现会上要讨论的问题？本文沿用 Felix Rieseberg 的季度业务回顾案例，结合决策、跨专业协作和目标设定的研究，讨论速度、高度、深度和广度这四个方向各自改变了什么，又该怎样检验结果。",
+    "summary_en": "AI might finish a quarterly review a few days early. Could it spot the problem a month sooner? Felix Rieseberg describes four kinds of ambition with AI. This note follows his example through speed, altitude, depth and range, drawing on studies of decision-making, cross-functional collaboration and goal setting to ask how to tell whether each change helped.",
+    "tags": ["AI", "Productivity", "Verification"]
+  },
+  {
     "slug": "event-driven-agents",
     "date": "2026-12-02",
     "title": "让事件来交接工作：事件驱动的多 Agent 架构",
