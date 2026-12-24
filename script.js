@@ -739,13 +739,13 @@ function unlock({ moveFocus = true } = {}) {
   startPage();
 }
 
-// A notes page that sent the visitor here passes itself as ?next=. Only pages under notes/ are followed.
+// A notes or games page that sent the visitor here passes itself as ?next=. Only pages under notes/ and play/ are followed.
 function returnTarget() {
   const next = new URLSearchParams(location.search).get("next");
   if (!next) return null;
   try {
     const target = new URL(next, location.href);
-    return target.href.startsWith(new URL("notes/", location.href).href) ? target.href : null;
+    return ["notes/", "play/"].some((folder) => target.href.startsWith(new URL(folder, location.href).href)) ? target.href : null;
   } catch {
     return null;
   }

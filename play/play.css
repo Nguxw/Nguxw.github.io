@@ -1,0 +1,217 @@
+/* Games: the homepage section, the list at /play/ and the play page (404.html). Tokens, header, hero,
+   buttons and footer come from style.css; the accent follows the page, gold at home and orange here. */
+
+/* ---------- List: rows at /play/, cards on the homepage ---------- */
+.game-list { margin: 0; padding: 0; list-style: none; }
+.game-link { position: relative; display: grid; text-decoration: none; }
+.game-cover {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: radial-gradient(var(--line) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--surface);
+}
+.game-cover img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.game-link:hover .game-cover img { transform: scale(1.03); }
+.game-main { display: grid; align-content: start; gap: .5rem; min-inline-size: 0; }
+.game-title { font: 600 clamp(1.15rem, 2vw, 1.5rem)/1.3 var(--display); letter-spacing: -.02em; transition: color .25s; }
+:lang(zh-CN) .game-title { letter-spacing: 0; }
+.game-link:hover .game-title { color: var(--accent); }
+.game-summary { max-inline-size: 56ch; color: var(--muted); font-size: .93rem; }
+.game-start { display: inline-flex; align-items: center; gap: .5em; font-size: .9rem; font-weight: 600; white-space: nowrap; transition: color .25s; }
+.game-link:hover .game-start { color: var(--accent); }
+.game-link:hover .game-start .icon { transform: translateX(3px); }
+
+#games-all { border-block-end: 1px solid var(--line); }
+#games-all .game-row { border-block-start: 1px solid var(--line); }
+#games-all .game-link {
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem clamp(1.4rem, 3.5vw, 3rem);
+  padding-block: clamp(1.2rem, 2.4vw, 1.7rem);
+}
+#games-all .game-link::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  inline-size: 100%;
+  block-size: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .8s var(--ease);
+}
+#games-all .game-link:is(:hover, :focus-visible)::before { transform: none; }
+#games-all .game-link:focus-visible { outline-offset: -2px; }
+
+#games-latest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.2rem); }
+#games-latest .game-link {
+  grid-template-rows: auto 1fr auto;
+  gap: 1.1rem;
+  block-size: 100%;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: radial-gradient(26rem 12rem at 0% 0%, #d9a85b14, transparent 70%), #100e0b;
+  transition: border-color .3s, transform .4s var(--ease);
+}
+#games-latest .game-link:is(:hover, :focus-visible) { border-color: #d9a85b99; transform: translateY(-3px); }
+#games-latest .game-link:focus-visible { outline-offset: 3px; }
+#games-latest .date { color: var(--accent); font-size: .74rem; }
+#games-latest .game-summary { font-size: .88rem; line-height: 1.7; }
+/* One or two games still fill the row; a single one sets its cover beside the words. */
+@media (min-width: 49.01rem) {
+  #games-latest:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #games-latest:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  #games-latest > :only-child .game-link { grid-template: 1fr auto / minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem clamp(1.4rem, 3vw, 2.6rem); padding: 1.4rem; }
+  #games-latest > :only-child .game-cover { grid-row: 1 / 3; }
+  #games-latest > :only-child .game-main { align-content: end; }
+}
+
+/* ---------- Before the first game ---------- */
+.game-empty-text { display: grid; align-content: center; gap: .7rem; }
+.game-empty-text h3 { font-size: clamp(1.45rem, 2.6vw, 2.1rem); line-height: 1.25; letter-spacing: -.02em; }
+:lang(zh-CN) .game-empty-text h3 { letter-spacing: 0; }
+.game-empty-text p { max-inline-size: 40ch; color: var(--muted); }
+.games-feed .game-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  gap: clamp(1.6rem, 5vw, 4rem);
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background:
+    radial-gradient(42rem 24rem at 0% 0%, #d9a85b1c, transparent 65%),
+    radial-gradient(#f3e7d00f 1px, transparent 1.2px) 0 0 / 22px 22px,
+    #100e0b;
+}
+.game-window {
+  max-inline-size: 30rem;
+  overflow: hidden;
+  padding-block-end: 1.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  font: 500 .86rem/1.5 var(--mono);
+}
+.game-window-bar { display: flex; align-items: center; gap: .9rem; margin-block-end: 1.2rem; padding: .75rem 1rem; border-block-end: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .76rem; line-height: 1; }
+.game-lights { display: flex; gap: .4rem; }
+.game-lights i { inline-size: .65rem; block-size: .65rem; border-radius: 50%; background: #ff5f57; }
+.game-lights i:nth-child(2) { background: #febc2e; }
+.game-lights i:nth-child(3) { background: #28c840; }
+.game-window-line { padding-inline: 1.2rem; color: var(--muted); }
+.game-window-line b { color: var(--ok); font-weight: 500; }
+.game-window-line.is-pending { display: flex; align-items: center; gap: 1rem; margin-block-start: .6rem; }
+.game-window-line.is-pending i { color: var(--accent); font-style: normal; }
+.game-window-line.is-pending::after { content: ""; inline-size: .55em; block-size: 1.1em; background: var(--accent); }
+:lang(zh-CN) .game-window-line.is-pending span { font-family: var(--body); letter-spacing: .02em; }
+
+/* ---------- Play page ---------- */
+/* The header scrolls away and the film grain stays under the game, so the game gets the room and its own colours. */
+body[data-page="game"] .site-header { position: relative; }
+body[data-page="game"] main { z-index: auto; }
+.game { --ratio: 16 / 9; --stage-height: max(18rem, 100svh - 14.5rem); --stage-width: calc(var(--stage-height) * (var(--ratio))); padding-block: 1.2rem clamp(2.5rem, 6vw, 4.5rem); }
+.game-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; margin-block-end: 1.1rem; }
+.game-head .note-back { grid-column: 1 / -1; justify-self: start; }
+.game-head h1 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.2; letter-spacing: -.03em; }
+:lang(zh-CN) .game-head h1 { letter-spacing: -.005em; }
+.game-full { background: transparent; cursor: pointer; }
+.game-full:hover .icon { transform: scale(1.12); }
+.game:has(.is-failed) .game-full { visibility: hidden; }
+
+/* The game takes all the height left under the title; the notes beside it take the rest of the width. */
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--stage-width)) minmax(13rem, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.6rem);
+}
+.game-stage {
+  position: relative;
+  z-index: 51;
+  align-self: start;
+  overflow: hidden;
+  inline-size: min(100%, var(--stage-width));
+  aspect-ratio: var(--ratio);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #0e0e10;
+}
+.game-frame { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+.game-poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; background: #0e0e10; transition: opacity .5s var(--ease), visibility .5s; }
+.game-poster img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: .45; }
+.game-poster img:not([src]) { display: none; }
+.game-poster .button { border: 0; padding-inline: 1.6rem; cursor: pointer; }
+.game-loading, .game-error { position: relative; display: none; }
+.is-loading .game-loading { display: inline-flex; }
+.is-failed .game-error { display: block; padding-inline: 1.5rem; text-align: center; }
+.is-failed .game-poster img { opacity: .15; }
+:is(.is-loading, .is-failed, .is-ready) .game-poster .button { display: none; }
+.is-ready .game-poster { opacity: 0; visibility: hidden; }
+
+.game-info { display: grid; align-content: start; gap: 1.8rem; font-size: .92rem; }
+.game-info h2 { margin-block-end: .7rem; color: var(--dim); font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+:lang(zh-CN) .game-info h2 { font-family: var(--body); }
+.game-info p { max-inline-size: 60ch; color: var(--muted); line-height: 1.75; }
+.game-keys { border-block-start: 1px solid var(--line); }
+.game-keys > div { display: grid; grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr); align-items: baseline; gap: 1rem; padding-block: .6rem; border-block-end: 1px solid var(--line); }
+.game-keys dt { color: var(--accent); font: 500 .8rem/1.6 var(--mono); }
+:lang(zh-CN) .game-keys dt { font-family: var(--body); }
+.game-keys dd { color: var(--text); }
+
+@media (hover: none) and (pointer: coarse) { #game-touch { order: -1; } }
+
+/* Fullscreen: the browser's own, or .is-full covering the page where that does not work (see play.js).
+   Touch screens get a rail for the way out. It sits beside the game, never on top of it. */
+.game-rail { display: none; }
+.game-stage.is-full {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+html:has(.game-stage.is-full) { overflow: hidden; }
+.is-full > :is(.game-frame, .game-poster) { grid-area: 1 / 1; }
+.is-full:is(.is-landscape, .is-portrait) .game-frame { inline-size: min(100%, calc(var(--full-height, 100dvh) * (var(--ratio)))); block-size: auto; aspect-ratio: var(--ratio); }
+.is-full.has-rail .game-poster { position: relative; inline-size: 100%; block-size: 100%; }
+.is-full.has-rail .game-rail { display: flex; grid-area: 1 / 2; align-items: flex-start; justify-content: flex-end; gap: 1rem; inline-size: 100%; block-size: 100%; padding-block: .25rem; background: var(--bg); touch-action: none; }
+.game-stage.is-full.has-rail { grid-template-columns: minmax(0, 1fr) 2.75rem; }
+.game-rail button { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 0; background: none; color: var(--text); font-size: 1.2rem; cursor: pointer; }
+.game-rotate { display: none; margin-inline-end: auto; color: var(--muted); font-size: .8rem; }
+@media (orientation: portrait) {
+  .game-stage.is-full.has-rail { --full-height: calc(100dvh - 2.75rem); grid-template: 2.75rem minmax(0, 1fr) / minmax(0, 1fr); }
+  .is-full.has-rail > :is(.game-frame, .game-poster) { grid-area: 2 / 1; }
+  .is-full.has-rail .game-rail { grid-area: 1 / 1; flex-direction: row-reverse; align-items: center; justify-content: flex-start; padding: 0 .25rem 0 1rem; }
+  .is-landscape.has-rail .game-rotate { display: block; }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .game-window-line.is-pending::after { animation: blink 1s steps(2) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-cover img, .game-poster { transition: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 63rem) {
+  .game-layout { grid-template-columns: minmax(0, 1fr); }
+  .game-info { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.8rem 2.6rem; }
+}
+@media (max-width: 49rem) {
+  .games-feed .game-empty { grid-template-columns: minmax(0, 1fr); }
+  #games-latest { grid-template-columns: minmax(0, 1fr); }
+  #games-all .game-link { grid-template-columns: minmax(0, 1fr); }
+  /* The stage runs edge to edge. Out of fullscreen, a game without a fixed ratio keeps most of the screen. */
+  .game-stage:not(.is-full) { inline-size: auto; margin-inline: calc(-1 * var(--gutter)); border-inline: 0; border-radius: 0; }
+  .game-stage.is-ready:not(.is-full, .is-landscape, .is-portrait) { block-size: calc(100svh - 7rem); aspect-ratio: auto; }
+}

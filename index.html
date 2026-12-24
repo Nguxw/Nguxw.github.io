@@ -18,7 +18,10 @@
   <link rel="preload" href="assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="play/play.css">
   <script>document.documentElement.classList.add("js");</script>
+  <script src="play/games.js" defer></script>
+  <script src="play/play.js" defer></script>
   <script src="i18n.js" defer></script>
   <script src="access.js" defer></script>
   <script src="assets/china-map.js" defer></script>
@@ -112,6 +115,7 @@
         <a href="#projects" data-en="Projects">项目</a>
         <a href="#education" data-en="Education">教育</a>
         <a href="#notes" data-en="Notes">随笔</a>
+        <a href="#games" data-en="Games">游戏</a>
         <a href="#stack" data-en="Skills">技能</a>
         <a href="#contact" data-en="Contact">联系</a>
       </div>
@@ -908,6 +912,28 @@
           </li>
           <!-- notes:latest:end -->
         </ol>
+      </div>
+    </section>
+
+    <!-- Games: play/play.js lists the latest three from play/games.js, or shows the empty state -->
+    <section class="wrap section games-section" id="games" aria-labelledby="games-title">
+      <header class="section-head section-head-row reveal">
+        <h2 id="games-title" data-en="Games">自制游戏</h2>
+        <a class="button button-ghost notes-all" href="play/index.html"><span data-en="Games page">进入游戏页</span><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></a>
+      </header>
+      <div class="games-feed reveal">
+        <ol class="game-list" id="games-latest" data-games="play/" data-heading="h3" data-limit="3" role="list" hidden></ol>
+        <div class="game-empty" hidden>
+          <div class="game-empty-text">
+            <h3 data-en="The first game is in the works">第一个游戏正在做</h3>
+            <p data-en="Once it’s done it will live here, ready to play in the page with nothing to download.">做好以后会放在这里，打开页面就能玩，不用下载。</p>
+          </div>
+          <div class="game-window">
+            <p class="game-window-bar"><span class="game-lights"><i></i><i></i><i></i></span><span>~/play</span></p>
+            <p class="game-window-line"><b>~/play $</b> ls</p>
+            <p class="game-window-line is-pending"><i aria-hidden="true">· · ·</i><span data-en="to be continued">未完待续</span></p>
+          </div>
+        </div>
       </div>
     </section>
 
