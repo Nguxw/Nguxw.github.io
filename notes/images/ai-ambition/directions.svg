@@ -2,37 +2,35 @@
   <title id="t">同一场季度业务回顾，四个方向的提问</title>
   <desc id="d">以 Acme 公司的季度业务回顾为例。速度关注准备材料需要多久，高度关注能否提前发现问题，深度追查客户流失的原因，广度借用其他行业核查证据的方法。这四个方向可以分别尝试。</desc>
   <defs>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#ffffff0d"/>
-    </pattern>
+    
     <g id="row">
       <rect width="560" height="91" rx="7" class="box"/>
-      <path d="M122 17V74" stroke="#ffffff26"/>
+      <path d="M122 17V74" stroke="var(--rule)"/>
     </g>
   </defs>
   <style>
-    text { font: 16px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: #edece8; }
-    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 1px; fill: #ff804f; }
+    :root { --paper: #f5f6f2; --box: #fcfdfa; --ink: #1f2421; --muted: #59605b; --line: #b4bab2; --rule: #d3d8cf; --a: #1c6044; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #171a18; --box: #1e2220; --ink: #d9dcd5; --muted: #9aa19b; --line: #4d554f; --rule: #323733; --a: #8fc4a4; } }
+    text { font: 16px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; fill: var(--ink); }
+    .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 1px; fill: var(--a); }
     .b { font-size: 19px; font-weight: 600; }
-    .s { font-size: 15px; fill: #b1afa9; }
+    .s { font-size: 15px; fill: var(--muted); }
     .label { font-size: 21px; font-weight: 600; }
-    .box { fill: #151517; stroke: #ffffff30; }
-    .ink { stroke: #8fe3b8; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .wire { fill: none; stroke: #ff804f; stroke-width: 1.6; }
-    .pulse { stroke-dasharray: 5 9; animation: flow 2s linear infinite; }
-    @keyframes flow { to { stroke-dashoffset: -28; } }
-    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+    .box { fill: var(--box); stroke: var(--line); }
+    .ink { stroke: var(--a); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { fill: none; stroke: var(--a); stroke-width: 1.6; }
+    .pulse { stroke-dasharray: 5 9; }
   </style>
-  <rect width="960" height="520" fill="#0e0e10"/>
-  <rect width="960" height="520" fill="url(#grid)"/>
-  <text x="32" y="42" class="mono">FIG.1</text>
+  <rect width="960" height="520" fill="var(--paper)"/>
+  
+  <text x="32" y="42" class="mono" style="fill: var(--muted)">FIG.1</text>
   <text x="90" y="42" class="b">同一场季度业务回顾，四个方向的提问</text>
   <text x="928" y="42" text-anchor="end" class="s">依据 Felix Rieseberg 的例子整理</text>
 
   <rect x="32" y="164" width="238" height="220" rx="9" class="box"/>
   <g class="ink">
     <path d="M104 214H198V274H104Z M99 214H203 M151 275V283 M135 292L151 283L167 292"/>
-    <path d="M116 237H145 M116 245H136 M116 253H131" stroke="#b1afa9"/>
+    <path d="M116 237H145 M116 245H136 M116 253H131" stroke="var(--muted)"/>
     <path d="M158 259V250 M169 259V239 M180 259V229" stroke-width="6" stroke-linecap="butt"/>
   </g>
   <g text-anchor="middle">
@@ -41,7 +39,7 @@
   </g>
   <path class="wire" d="M270 274H319 M319 226V324"/>
   <path class="wire pulse" d="M319 226V128Q319 116 331 116H368 M319 222H368 M319 327H368 M319 324V421Q319 433 331 433H368"/>
-  <g fill="#ff804f">
+  <g fill="var(--a)">
     <circle cx="319" cy="274" r="4"/><circle cx="319" cy="222" r="3"/><circle cx="319" cy="327" r="3"/>
   </g>
 
