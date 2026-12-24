@@ -682,6 +682,20 @@ main:focus { outline: none; }
   .nav-links a { font-size: .76rem; }
 }
 
+/* Seven nav items: the narrowest phones give up the gaps, and the longer English labels
+   shrink with the screen on phones and drop their numbers on small tablets. */
+@media (max-width: 23.4rem) {
+  .nav-links { gap: 0; }
+  .nav-links a { min-inline-size: 2.5rem; }
+}
+@media (max-width: 27rem) {
+  :root[lang="en"] .nav-links { gap: .3rem; }
+  :root[lang="en"] .nav-links a { min-inline-size: max-content; padding-inline: 0; font-size: clamp(.68rem, 3.1vw, .82rem); }
+}
+@media (min-width: 49.01rem) and (max-width: 58rem) {
+  :root[lang="en"] .nav-links a::before { display: none; }
+}
+
 @media print {
   :root { --bg: #fff; --bg-raise: #fff; --text: #111; --muted: #444; --dim: #666; --line: #ddd; --line-strong: #bbb; --gutter: 0px; }
   body::after, .field, .site-header, .hero-status, .footer a, .skip-link { display: none; }
