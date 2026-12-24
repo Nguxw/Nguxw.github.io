@@ -1,11 +1,12 @@
-/* Shared Chinese / English switch. Elements carry their Chinese text as content and
-   their English text in data-en (or data-en-label / data-en-alt for attributes). */
+/* Shared Chinese / English switch. Elements carry their Chinese text as content and their English
+   text in data-en (data-en-label for aria-label). Blocks with links or code inside are written
+   twice instead, marked data-only="zh" and data-only="en"; style.css shows the right one. */
 const siteLanguage = (() => {
   const button = document.querySelector("#langToggle");
   const entries = [];
   const known = new WeakSet();
   const listeners = [];
-  const selector = "[data-en], [data-en-label], [data-en-alt]";
+  const selector = "[data-en], [data-en-label]";
 
   let language = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
   try {
@@ -17,10 +18,9 @@ const siteLanguage = (() => {
 
   function applyTo(list) {
     const isEnglish = language === "en";
-    for (const { element, text, label, alt } of list) {
+    for (const { element, text, label } of list) {
       if (text !== undefined) element.textContent = isEnglish ? element.dataset.en : text;
       if (element.dataset.enLabel) element.setAttribute("aria-label", isEnglish ? element.dataset.enLabel : label);
-      if (element.dataset.enAlt) element.setAttribute("alt", isEnglish ? element.dataset.enAlt : alt);
     }
   }
 
@@ -35,8 +35,7 @@ const siteLanguage = (() => {
       added.push({
         element,
         text: element.dataset.en === undefined ? undefined : element.textContent,
-        label: element.getAttribute("aria-label"),
-        alt: element.getAttribute("alt")
+        label: element.getAttribute("aria-label")
       });
     }
     entries.push(...added);

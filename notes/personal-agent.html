@@ -6,63 +6,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="近两个月 Personal Agent 产品密集发布。本文从一篇产品定位分析出发，讨论个人代理在记忆、主动服务、长期执行与授权上需要解决的问题，以及如何评估它的真实价值。">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0b0c">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171a18" media="(prefers-color-scheme: dark)">
   <title data-en="Personal agents: from finishing tasks to carrying ongoing responsibilities | Whyne Guo">Personal Agent：从完成任务到承担事务 | Whyne Guo</title>
   <script src="../access.js"></script>
   <script>siteAccess.guard("../index.html");</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("js");</script>
   <script src="../i18n.js" defer></script>
-  <script src="../notes.js" defer></script>
 </head>
-<body id="top" data-page="note">
+<body>
   <a class="skip-link" href="#main" data-en="Skip to content">跳到正文</a>
-  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-    <symbol id="icon-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
-    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
-  </svg>
-
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="主导航" data-en-label="Main navigation">
-      <a class="brand" href="../index.html">
-        <img src="../assets/mark.svg" width="32" height="32" alt="">
-        <span lang="en">Whyne Guo</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#experience" data-en="Experience">经历</a>
-        <a href="../index.html#projects" data-en="Projects">项目</a>
-        <a href="../index.html#education" data-en="Education">教育</a>
-        <a href="index.html" aria-current="page" data-en="Notes">随笔</a>
-        <a href="../index.html#stack" data-en="Skills">技能</a>
-        <a href="../index.html#contact" data-en="Contact">联系</a>
-      </div>
+  <header class="masthead">
+    <p class="name" lang="en"><a href="../index.html">Whyne Guo</a></p>
+    <nav aria-label="主导航" data-en-label="Main navigation">
+      <a href="../index.html#projects" data-en="Projects">项目</a>
+      <a href="../index.html#experience" data-en="Experience">经历</a>
+      <a href="../notes/index.html" aria-current="true" data-en="Notes">随笔</a>
+      <a href="../index.html#contact" data-en="Contact">联系</a>
       <button class="lang-toggle" id="langToggle" type="button" lang="en" hidden>English</button>
     </nav>
-    <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main" tabindex="-1">
-    <article class="wrap note" aria-labelledby="note-title">
+    <article class="note" aria-labelledby="note-title">
       <header class="note-head">
-        <a class="text-link note-back" href="index.html"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg><span data-en="All notes">全部随笔</span></a>
-        <p class="note-meta">
+        <p class="back"><a href="index.html" data-en="All notes">全部随笔</a></p>
+        <div class="note-meta">
           <time datetime="2026-11-13">2026.11.13</time>
-          <span class="note-minutes" data-en="18 min read">阅读约 18 分钟</span>
-        </p>
+          <span data-en="18 min read">阅读约 18 分钟</span>
+          <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Memory">Memory</a></li><li><a href="index.html?tag=Product">Product</a></li></ul>
+        </div>
         <h1 id="note-title" data-en="Personal agents: from finishing tasks to carrying ongoing responsibilities">Personal Agent：从完成任务到承担事务</h1>
-        <p class="note-lead" data-en="Personal agents have shipped in quick succession over the past two months. Starting from a product-positioning analysis, this note looks at what memory, proactivity, long-running execution, and authorization require, and how to judge the real value.">近两个月 Personal Agent 产品密集发布。本文从一篇产品定位分析出发，讨论个人代理在记忆、主动服务、长期执行与授权上需要解决的问题，以及如何评估它的真实价值。</p>
-        <ul class="note-tags" role="list"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Memory">Memory</a></li><li><a href="index.html?tag=Product">Product</a></li></ul>
+        <p class="lead" data-en="Personal agents have shipped in quick succession over the past two months. Starting from a product-positioning analysis, this note looks at what memory, proactivity, long-running execution, and authorization require, and how to judge the real value.">近两个月 Personal Agent 产品密集发布。本文从一篇产品定位分析出发，讨论个人代理在记忆、主动服务、长期执行与授权上需要解决的问题，以及如何评估它的真实价值。</p>
       </header>
-
-      <div class="note-layout">
-        <div class="note-content">
-          <p class="note-notice" lang="en">This note is currently only available in Chinese.</p>
-          <div class="prose" lang="zh-CN">
+      <div class="note-body">
+        <nav class="toc" aria-label="目录" data-en-label="Contents">
+          <p data-en="Contents">目录</p>
+          <ol>
+            <li><a href="#一次任务与一项持续事务">一次任务与一项持续事务</a></li>
+            <li><a href="#这一轮产品分别押注了什么">这一轮产品分别押注了什么</a></li>
+            <li><a href="#长期记忆要分清依据-范围与更新">长期记忆要分清依据、范围与更新</a></li>
+            <li><a href="#主动服务的输出也可以是保持安静">主动服务的输出也可以是保持安静</a></li>
+            <li><a href="#长期执行需要能够恢复-核验和停止">长期执行需要能够恢复、核验和停止</a></li>
+            <li><a href="#授权-信任与商业激励">授权、信任与商业激励</a></li>
+            <li><a href="#怎样评估一个-personal-agent">怎样评估一个 Personal Agent</a></li>
+            <li><a href="#结语">结语</a></li>
+          </ol>
+        </nav>
+        <p class="note-notice" lang="en">This note is currently only available in Chinese.</p>
+        <div class="prose" lang="zh-CN">
 <p>九月以来，Personal Agent 产品的发布明显密集起来。Meta 推出了 Muse，OpenAI 发布了 dots，Anthropic 开放了 Claude Duet 的研究预览，千问 Go 也进入了邀测阶段。</p>
 <p>飞樰在阿里技术发表的<a href="https://mp.weixin.qq.com/s/BV_8653GjYAFrNKCan4iyw">《Personal Agent 对比分析及未来技术发展趋势》</a>，从产品定位的角度梳理了这一轮发布：从 6 月的 Claude Tag、8 月的 Grok Bot，到 9 月的 Muse、Manus Cue 和 dots，再到嵌入短信、电话和邮件渠道的 Instinct。文章的核心判断是，这些产品与年初的 OpenClaw、Hermes Agent 在技术能力上已经相差不大，真正的区别在于用户心智与使用成本；而这一轮热度，是入口、上下文、权限、云电脑、模型能力与记忆能力共同积累之后的“量变产生质变”。</p>
 <p>我基本认同这个判断，尤其是“需求一直存在，变化的是门槛”这一点。年初许多人愿意自己购买服务器、部署开源 Agent，说明人们早就需要一个长期在线的个人助手。这篇文章主要解释了产品为什么在此时集中出现；我更关心的是另一面：一个系统开始长期代表个人做事之后，它要在技术上承担哪些责任，又怎样证明自己确实减轻了人的负担。</p>
@@ -191,40 +185,17 @@
 <li>Wu et al.，<a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html">LongMemEval</a>，ICLR 2025</li>
 <li><a href="https://arxiv.org/abs/2504.14225">PersonaMem: Know Me, Respond to Me</a>，2025</li>
 </ol>
-          </div>
         </div>
-        <nav class="note-toc" aria-label="目录" data-en-label="Contents">
-          <p data-en="Contents">目录</p>
-          <ol role="list">
-            <li><a href="#一次任务与一项持续事务">一次任务与一项持续事务</a></li>
-            <li><a href="#这一轮产品分别押注了什么">这一轮产品分别押注了什么</a></li>
-            <li><a href="#长期记忆要分清依据-范围与更新">长期记忆要分清依据、范围与更新</a></li>
-            <li><a href="#主动服务的输出也可以是保持安静">主动服务的输出也可以是保持安静</a></li>
-            <li><a href="#长期执行需要能够恢复-核验和停止">长期执行需要能够恢复、核验和停止</a></li>
-            <li><a href="#授权-信任与商业激励">授权、信任与商业激励</a></li>
-            <li><a href="#怎样评估一个-personal-agent">怎样评估一个 Personal Agent</a></li>
-            <li><a href="#结语">结语</a></li>
-          </ol>
-        </nav>
       </div>
-
-      <nav class="note-pager" aria-label="更多随笔" data-en-label="More notes">
-        <a class="pager-link pager-older" href="deepseek-super-agent.html">
-          <span class="pager-label" data-en="Previous">上一篇</span>
-          <span class="pager-title" data-en="What DeepSeek’s Super-agent says about where agents go next">从 DeepSeek Super-agent 看 Agent 的下一步</span>
-        </a>
-        <a class="pager-link pager-newer" href="claude-code-review.html">
-          <span class="pager-label" data-en="Next">下一篇</span>
-          <span class="pager-title" data-en="How the Claude Code team reviews code">Claude Code 团队怎样做代码审查</span>
-        </a>
-      </nav>
+      <nav class="pager" aria-label="更多随笔" data-en-label="More notes"><div>
+        <p><span data-en="Next">下一篇</span><a href="claude-code-review.html" data-en="How the Claude Code team reviews code">Claude Code 团队怎样做代码审查</a></p>
+        <p><span data-en="Previous">上一篇</span><a href="deepseek-super-agent.html" data-en="What DeepSeek’s Super-agent says about where agents go next">从 DeepSeek Super-agent 看 Agent 的下一步</a></p>
+      </div></nav>
     </article>
   </main>
 
-  <footer class="wrap footer">
-    <span><span lang="en">Whyne Guo</span> · <span data-en="Notes">技术随笔</span></span>
-    <a class="text-link" href="../index.html"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg><span data-en="Back to home">返回主页</span></a>
-    <a class="text-link" href="#top"><span data-en="Back to top">返回顶部</span><svg class="icon up-icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
+  <footer class="colophon">
+    <a href="../index.html" data-en="Back to the homepage">回到主页</a>
   </footer>
 </body>
 </html>

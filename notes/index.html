@@ -4,159 +4,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Whyne Guo 的技术随笔：技术观察、工程实践与阅读思考。">
+  <meta name="description" content="Whyne Guo 的技术随笔：读过的设计和论文，做项目时的经验，还没想清楚的问题。">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0b0c">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171a18" media="(prefers-color-scheme: dark)">
   <title data-en="Notes | Whyne Guo">技术随笔 | Whyne Guo</title>
   <script src="../access.js"></script>
   <script>siteAccess.guard("../index.html");</script>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>document.documentElement.classList.add("js");</script>
   <script src="../i18n.js" defer></script>
   <script src="../notes.js" defer></script>
 </head>
-<body id="top" data-page="notes">
+<body>
   <a class="skip-link" href="#main" data-en="Skip to content">跳到正文</a>
-  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-    <symbol id="icon-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
-    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
-  </svg>
-
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="主导航" data-en-label="Main navigation">
-      <a class="brand" href="../index.html">
-        <img src="../assets/mark.svg" width="32" height="32" alt="">
-        <span lang="en">Whyne Guo</span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#experience" data-en="Experience">经历</a>
-        <a href="../index.html#projects" data-en="Projects">项目</a>
-        <a href="../index.html#education" data-en="Education">教育</a>
-        <a href="index.html" aria-current="page" data-en="Notes">随笔</a>
-        <a href="../index.html#stack" data-en="Skills">技能</a>
-        <a href="../index.html#contact" data-en="Contact">联系</a>
-      </div>
+  <header class="masthead">
+    <p class="name" lang="en"><a href="../index.html">Whyne Guo</a></p>
+    <nav aria-label="主导航" data-en-label="Main navigation">
+      <a href="../index.html#projects" data-en="Projects">项目</a>
+      <a href="../index.html#experience" data-en="Experience">经历</a>
+      <a href="../notes/index.html" aria-current="true" data-en="Notes">随笔</a>
+      <a href="../index.html#contact" data-en="Contact">联系</a>
       <button class="lang-toggle" id="langToggle" type="button" lang="en" hidden>English</button>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="wrap notes-hero" aria-labelledby="notes-title">
-      <p class="hero-status">
-        <span class="pulse" aria-hidden="true"></span>
-        <span>7 <span data-en="notes · updated as I go">篇 · 持续更新</span></span>
-      </p>
-      <h1 id="notes-title" lang="en">Field <em>notes</em><span class="dot">.</span></h1>
-      <p class="notes-hero-lead" data-en="What I’ve been seeing and thinking about in tech: designs and papers I’ve read, lessons from projects I’ve built, and open questions worth writing down.">记录我在技术上的观察与思考：读过的设计和论文，做项目时的经验，以及一些还没想清楚、但值得写下来的问题。</p>
-    </section>
-
-    <section class="wrap notes-index" aria-label="全部随笔" data-en-label="All notes">
-      <div class="chips" id="notes-filters" role="group" aria-label="按标签筛选" data-en-label="Filter by tag" hidden>
-        <button class="chip" type="button" data-en="All" aria-pressed="true">全部</button>
-        <button class="chip" type="button" data-tag="Agent" aria-pressed="false">Agent</button>
-        <button class="chip" type="button" data-tag="AI" aria-pressed="false">AI</button>
-        <button class="chip" type="button" data-tag="Architecture" aria-pressed="false">Architecture</button>
-        <button class="chip" type="button" data-tag="Code Review" aria-pressed="false">Code Review</button>
-        <button class="chip" type="button" data-tag="Context Engineering" aria-pressed="false">Context Engineering</button>
-        <button class="chip" type="button" data-tag="Engineering" aria-pressed="false">Engineering</button>
-        <button class="chip" type="button" data-tag="Event-Driven" aria-pressed="false">Event-Driven</button>
-        <button class="chip" type="button" data-tag="Harness" aria-pressed="false">Harness</button>
-        <button class="chip" type="button" data-tag="Memory" aria-pressed="false">Memory</button>
-        <button class="chip" type="button" data-tag="Product" aria-pressed="false">Product</button>
-        <button class="chip" type="button" data-tag="Productivity" aria-pressed="false">Productivity</button>
-        <button class="chip" type="button" data-tag="Verification" aria-pressed="false">Verification</button>
-      </div>
-      <ol class="note-list" id="notes-all" role="list">
-        <li class="note-row" data-tags="AI|Productivity|Verification">
-          <a class="note-link" href="ai-ambition.html">
-            <time class="date" datetime="2026-12-12">2026.12.12</time>
-            <div class="note-main">
-              <h2 class="note-title" data-en="How to be more ambitious with AI">怎样更有野心地使用 AI</h2>
-              <p class="note-summary" data-en="AI might finish a quarterly review a few days early. Could it spot the problem a month sooner? Felix Rieseberg describes four kinds of ambition with AI. This note follows his example through speed, altitude, depth and range, drawing on studies of decision-making, cross-functional collaboration and goal setting to ask how to tell whether each change helped.">AI 能把季度汇报提前几天做完，能否提前一个月发现会上要讨论的问题？本文沿用 Felix Rieseberg 的季度业务回顾案例，结合决策、跨专业协作和目标设定的研究，讨论速度、高度、深度和广度这四个方向各自改变了什么，又该怎样检验结果。</p>
-            </div>
-            <div class="note-side"><ul class="note-tags" role="list"><li>AI</li><li>Productivity</li><li>Verification</li></ul></div>
-            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
-          </a>
-        </li>
-        <li class="note-row" data-tags="Agent|Architecture|Event-Driven">
-          <a class="note-link" href="event-driven-agents.html">
-            <time class="date" datetime="2026-12-02">2026.12.02</time>
-            <div class="note-main">
-              <h2 class="note-title" data-en="Let events hand off the work: event-driven multi-agent architecture">让事件来交接工作：事件驱动的多 Agent 架构</h2>
-              <p class="note-summary" data-en="Multi-agent collaboration is often described as agents passing messages to each other. Drawing on Anthropic&#39;s guide to always-on agents, the DeepSeek Super-agent prototype, and the Multica and Orca docs, this note looks at an alternative built around events, with a business model and a state machine underneath: what event-driven design solves, what the inbox, the state machine and execution records are each responsible for, and what new problems it brings.">多 Agent 协作常被描述为 Agent 之间互相传话。本文对照 Anthropic 的 always-on agent 指南、DeepSeek Super-agent 原型以及 Multica 与 Orca 的文档，讨论以事件为中心、以业务模型和状态机为底座的组织方式：事件驱动解决了什么，收件箱、状态机与执行记录各自承担什么，又带来了哪些新问题。</p>
-            </div>
-            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Architecture</li><li>Event-Driven</li></ul></div>
-            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
-          </a>
-        </li>
-        <li class="note-row" data-tags="Agent|Memory|Context Engineering">
-          <a class="note-link" href="agent-memory.html">
-            <time class="date" datetime="2026-11-22">2026.11.22</time>
-            <div class="note-main">
-              <h2 class="note-title" data-en="Memory as a prediction: Anthropic on the components of agent memory">记忆是对未来的预测：Anthropic 谈 Agent 记忆的组成</h2>
-              <p class="note-summary" data-en="In The components of agent memory, Anthropic uses CL-Bench, Pokémon and several document question sets to look at what an agent should write down during a session, and how dreaming can reorganise memory between sessions. This note walks through the memory hierarchy and the results, checks them against the Dreams API and the official cookbook, and looks at what the findings depend on.">Anthropic 在《The components of agent memory》中用 CL-Bench、Pokémon 和几组文档问答实验，讨论 Agent 在会话中应当记下什么，以及怎样在会话之外用 dreaming 整理记忆。本文梳理文中的记忆层次与实验结果，对照 Dreams 接口和官方示例的实现，并讨论借鉴时需要注意的条件。</p>
-            </div>
-            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Memory</li><li>Context Engineering</li></ul></div>
-            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
-          </a>
-        </li>
-        <li class="note-row" data-tags="Agent|Engineering|Verification">
-          <a class="note-link" href="agent-trust.html">
-            <time class="date" datetime="2026-11-17">2026.11.17</time>
-            <div class="note-main">
-              <h2 class="note-title" data-en="Put the correction in the code: Lauren Tan on trusting what agents ship">把纠错写进代码：Lauren Tan 谈怎样信任 Agent 的产出</h2>
-              <p class="note-summary" data-en="At AI Engineer CODE 2026, Lauren Tan described how her team ships tens of thousands of pull requests a month without losing quality. This note walks through her trust pyramid and verification practices, checks them against her public pstack workflows, and looks at what the numbers and methods depend on.">Lauren Tan 在 AI Engineer CODE 2026 上介绍了她的团队怎样在一个月交付上万个 PR 的同时维持质量。本文梳理她的信任金字塔与验证方法，对照她公开的 pstack 工作流，并讨论这些数字与做法的适用条件。</p>
-            </div>
-            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Engineering</li><li>Verification</li></ul></div>
-            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
-          </a>
-        </li>
-        <li class="note-row" data-tags="Agent|Code Review|Engineering">
-          <a class="note-link" href="claude-code-review.html">
-            <time class="date" datetime="2026-11-15">2026.11.15</time>
-            <div class="note-main">
-              <h2 class="note-title" data-en="How the Claude Code team reviews code">Claude Code 团队怎样做代码审查</h2>
-              <p class="note-summary" data-en="The Claude Code team has described its review process: minimise human review time, with reverts and incidents as the guardrail. This note walks through the layered checks, how the reviewer itself is evaluated and made to converge, and what the public docs say about the limits.">Claude Code 团队公开了自己的代码审查流程：以回滚和事故为护栏，尽量减少人工审查时间。本文梳理其中的分层检查、审查器的评测与收敛，并对照官方文档说明借鉴时需要注意的边界。</p>
-            </div>
-            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Code Review</li><li>Engineering</li></ul></div>
-            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
-          </a>
-        </li>
-        <li class="note-row" data-tags="Agent|Memory|Product">
-          <a class="note-link" href="personal-agent.html">
-            <time class="date" datetime="2026-11-13">2026.11.13</time>
-            <div class="note-main">
-              <h2 class="note-title" data-en="Personal agents: from finishing tasks to carrying ongoing responsibilities">Personal Agent：从完成任务到承担事务</h2>
-              <p class="note-summary" data-en="Personal agents have shipped in quick succession over the past two months. Starting from a product-positioning analysis, this note looks at what memory, proactivity, long-running execution, and authorization require, and how to judge the real value.">近两个月 Personal Agent 产品密集发布。本文从一篇产品定位分析出发，讨论个人代理在记忆、主动服务、长期执行与授权上需要解决的问题，以及如何评估它的真实价值。</p>
-            </div>
-            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Memory</li><li>Product</li></ul></div>
-            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
-          </a>
-        </li>
-        <li class="note-row" data-tags="Agent|Harness|Architecture">
-          <a class="note-link" href="deepseek-super-agent.html">
-            <time class="date" datetime="2026-11-10">2026.11.10</time>
-            <div class="note-main">
-              <h2 class="note-title" data-en="What DeepSeek’s Super-agent says about where agents go next">从 DeepSeek Super-agent 看 Agent 的下一步</h2>
-              <p class="note-summary" data-en="DeepSeek recently published its Super-agent design and a research prototype. This note examines what the design offers, what remains unresolved, and where the community disagrees.">DeepSeek 近期公开了 Super-agent 的设计文章与研究原型。本文分析这套设计的价值、尚待解决的问题，以及社区讨论中的主要分歧。</p>
-            </div>
-            <div class="note-side"><ul class="note-tags" role="list"><li>Agent</li><li>Harness</li><li>Architecture</li></ul></div>
-            <svg class="icon note-arrow" aria-hidden="true"><use href="#icon-right"/></svg>
-          </a>
-        </li>
-      </ol>
-    </section>
+    <header class="page-head">
+      <h1 data-en="Notes">技术随笔</h1>
+      <p data-en="Designs and papers I’ve read, lessons from projects, and a few questions I haven’t settled.">读过的设计和论文，做项目时的经验，还有一些没想清楚的问题。</p>
+      <p class="filter" id="notes-filter" hidden><span data-en="Tagged">标签</span> <b></b>　<a href="index.html" data-en="Show all notes">看全部</a></p>
+    </header>
+    <ol class="notes" id="notes-all">
+      <li data-tags="AI|Productivity|Verification">
+        <time datetime="2026-12-12">2026.12.12</time>
+        <div>
+          <h2><a href="ai-ambition.html" data-en="How to be more ambitious with AI">怎样更有野心地使用 AI</a></h2>
+          <p data-en="AI might finish a quarterly review a few days early. Could it spot the problem a month sooner? Felix Rieseberg describes four kinds of ambition with AI. This note follows his example through speed, altitude, depth and range, drawing on studies of decision-making, cross-functional collaboration and goal setting to ask how to tell whether each change helped.">AI 能把季度汇报提前几天做完，能否提前一个月发现会上要讨论的问题？本文沿用 Felix Rieseberg 的季度业务回顾案例，结合决策、跨专业协作和目标设定的研究，讨论速度、高度、深度和广度这四个方向各自改变了什么，又该怎样检验结果。</p>
+        </div>
+        <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=AI">AI</a></li><li><a href="index.html?tag=Productivity">Productivity</a></li><li><a href="index.html?tag=Verification">Verification</a></li></ul>
+      </li>
+      <li data-tags="Agent|Architecture|Event-Driven">
+        <time datetime="2026-12-02">2026.12.02</time>
+        <div>
+          <h2><a href="event-driven-agents.html" data-en="Let events hand off the work: event-driven multi-agent architecture">让事件来交接工作：事件驱动的多 Agent 架构</a></h2>
+          <p data-en="Multi-agent collaboration is often described as agents passing messages to each other. Drawing on Anthropic&#39;s guide to always-on agents, the DeepSeek Super-agent prototype, and the Multica and Orca docs, this note looks at an alternative built around events, with a business model and a state machine underneath: what event-driven design solves, what the inbox, the state machine and execution records are each responsible for, and what new problems it brings.">多 Agent 协作常被描述为 Agent 之间互相传话。本文对照 Anthropic 的 always-on agent 指南、DeepSeek Super-agent 原型以及 Multica 与 Orca 的文档，讨论以事件为中心、以业务模型和状态机为底座的组织方式：事件驱动解决了什么，收件箱、状态机与执行记录各自承担什么，又带来了哪些新问题。</p>
+        </div>
+        <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Architecture">Architecture</a></li><li><a href="index.html?tag=Event-Driven">Event-Driven</a></li></ul>
+      </li>
+      <li data-tags="Agent|Memory|Context Engineering">
+        <time datetime="2026-11-22">2026.11.22</time>
+        <div>
+          <h2><a href="agent-memory.html" data-en="Memory as a prediction: Anthropic on the components of agent memory">记忆是对未来的预测：Anthropic 谈 Agent 记忆的组成</a></h2>
+          <p data-en="In The components of agent memory, Anthropic uses CL-Bench, Pokémon and several document question sets to look at what an agent should write down during a session, and how dreaming can reorganise memory between sessions. This note walks through the memory hierarchy and the results, checks them against the Dreams API and the official cookbook, and looks at what the findings depend on.">Anthropic 在《The components of agent memory》中用 CL-Bench、Pokémon 和几组文档问答实验，讨论 Agent 在会话中应当记下什么，以及怎样在会话之外用 dreaming 整理记忆。本文梳理文中的记忆层次与实验结果，对照 Dreams 接口和官方示例的实现，并讨论借鉴时需要注意的条件。</p>
+        </div>
+        <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Memory">Memory</a></li><li><a href="index.html?tag=Context%20Engineering">Context Engineering</a></li></ul>
+      </li>
+      <li data-tags="Agent|Engineering|Verification">
+        <time datetime="2026-11-17">2026.11.17</time>
+        <div>
+          <h2><a href="agent-trust.html" data-en="Put the correction in the code: Lauren Tan on trusting what agents ship">把纠错写进代码：Lauren Tan 谈怎样信任 Agent 的产出</a></h2>
+          <p data-en="At AI Engineer CODE 2026, Lauren Tan described how her team ships tens of thousands of pull requests a month without losing quality. This note walks through her trust pyramid and verification practices, checks them against her public pstack workflows, and looks at what the numbers and methods depend on.">Lauren Tan 在 AI Engineer CODE 2026 上介绍了她的团队怎样在一个月交付上万个 PR 的同时维持质量。本文梳理她的信任金字塔与验证方法，对照她公开的 pstack 工作流，并讨论这些数字与做法的适用条件。</p>
+        </div>
+        <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Engineering">Engineering</a></li><li><a href="index.html?tag=Verification">Verification</a></li></ul>
+      </li>
+      <li data-tags="Agent|Code Review|Engineering">
+        <time datetime="2026-11-15">2026.11.15</time>
+        <div>
+          <h2><a href="claude-code-review.html" data-en="How the Claude Code team reviews code">Claude Code 团队怎样做代码审查</a></h2>
+          <p data-en="The Claude Code team has described its review process: minimise human review time, with reverts and incidents as the guardrail. This note walks through the layered checks, how the reviewer itself is evaluated and made to converge, and what the public docs say about the limits.">Claude Code 团队公开了自己的代码审查流程：以回滚和事故为护栏，尽量减少人工审查时间。本文梳理其中的分层检查、审查器的评测与收敛，并对照官方文档说明借鉴时需要注意的边界。</p>
+        </div>
+        <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Code%20Review">Code Review</a></li><li><a href="index.html?tag=Engineering">Engineering</a></li></ul>
+      </li>
+      <li data-tags="Agent|Memory|Product">
+        <time datetime="2026-11-13">2026.11.13</time>
+        <div>
+          <h2><a href="personal-agent.html" data-en="Personal agents: from finishing tasks to carrying ongoing responsibilities">Personal Agent：从完成任务到承担事务</a></h2>
+          <p data-en="Personal agents have shipped in quick succession over the past two months. Starting from a product-positioning analysis, this note looks at what memory, proactivity, long-running execution, and authorization require, and how to judge the real value.">近两个月 Personal Agent 产品密集发布。本文从一篇产品定位分析出发，讨论个人代理在记忆、主动服务、长期执行与授权上需要解决的问题，以及如何评估它的真实价值。</p>
+        </div>
+        <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Memory">Memory</a></li><li><a href="index.html?tag=Product">Product</a></li></ul>
+      </li>
+      <li data-tags="Agent|Harness|Architecture">
+        <time datetime="2026-11-10">2026.11.10</time>
+        <div>
+          <h2><a href="deepseek-super-agent.html" data-en="What DeepSeek’s Super-agent says about where agents go next">从 DeepSeek Super-agent 看 Agent 的下一步</a></h2>
+          <p data-en="DeepSeek recently published its Super-agent design and a research prototype. This note examines what the design offers, what remains unresolved, and where the community disagrees.">DeepSeek 近期公开了 Super-agent 的设计文章与研究原型。本文分析这套设计的价值、尚待解决的问题，以及社区讨论中的主要分歧。</p>
+        </div>
+        <ul class="tags" aria-label="标签" data-en-label="Tags"><li><a href="index.html?tag=Agent">Agent</a></li><li><a href="index.html?tag=Harness">Harness</a></li><li><a href="index.html?tag=Architecture">Architecture</a></li></ul>
+      </li>
+    </ol>
   </main>
 
-  <footer class="wrap footer">
-    <span><span lang="en">Whyne Guo</span> · <span data-en="Notes">技术随笔</span></span>
-    <a class="text-link" href="../index.html"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg><span data-en="Back to home">返回主页</span></a>
-    <a class="text-link" href="#top"><span data-en="Back to top">返回顶部</span><svg class="icon up-icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
+  <footer class="colophon">
+    <a href="../index.html" data-en="Back to the homepage">回到主页</a>
   </footer>
 </body>
 </html>
